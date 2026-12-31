@@ -1,0 +1,50 @@
+# Generated from lib/spreen_pr/pull_request/row.rb with RBS::Inline
+
+module SpreenPr
+  module PullRequest
+    # One row of the table of changes.
+    class Row
+      NAME_LIMIT: ::Integer
+
+      SUBJECT_LIMIT: ::Integer
+
+      # @rbs change: Change
+      # @rbs commits: Array[Repository::Commit]
+      # @rbs sizes: ^(Change) -> [Integer, Integer]
+      # @rbs return: void
+      def initialize: (Change change, Array[Repository::Commit] commits, ^(Change) -> [ Integer, Integer ] sizes) -> void
+
+      # @rbs return: Array[String]
+      def cells: () -> Array[String]
+
+      private
+
+      attr_reader change: Change
+
+      attr_reader commits: Array[Repository::Commit]
+
+      attr_reader sizes: ^(Change) -> [ Integer, Integer ]
+
+      # The file before and after the change.
+      # @rbs return: Array[String]
+      def sides: () -> Array[String]
+
+      # A change of one or two lines is quoted, a larger one is measured.
+      # @rbs return: Array[String]?
+      def quoted: () -> Array[String]?
+
+      # @rbs return: Array[String]
+      def measured: () -> Array[String]
+
+      # @rbs return: String
+      def details: () -> String
+
+      # @rbs names: Array[String]
+      # @rbs return: String
+      def listing: (Array[String] names) -> String
+
+      # @rbs return: Array[String]
+      def subjects: () -> Array[String]
+    end
+  end
+end

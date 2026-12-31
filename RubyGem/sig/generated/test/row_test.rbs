@@ -1,0 +1,15 @@
+# Generated from test/row_test.rb with RBS::Inline
+
+class RowTest < Minitest::Test
+  # @rbs kind: String
+  # @rbs patch: String
+  # @rbs old_path: String
+  # @rbs return: Array[String]
+  def cells: (String kind, String patch, ?old_path: String) -> Array[String]
+
+  def test_new_and_removed_files: () -> untyped
+
+  def test_a_small_change_is_quoted_and_a_larger_one_measured: () -> untyped
+
+  def test_a_rename_shows_both_paths: () -> untyped
+end
