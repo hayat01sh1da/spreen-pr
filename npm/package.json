@@ -1,6 +1,6 @@
 {
   "name": "spreen-pr",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Open a pull request with a title from the branch name and a description from the diff.",
   "keywords": [
     "branch",
