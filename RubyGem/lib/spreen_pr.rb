@@ -11,6 +11,7 @@ require_relative 'spreen_pr/repository'
 require_relative 'spreen_pr/pull_request/change'
 require_relative 'spreen_pr/pull_request/row'
 require_relative 'spreen_pr/pull_request/template'
+require_relative 'spreen_pr/pull_request/description'
 
 # Spreens a pull request — the falcon's stoop, then the preen: derives a PR
 # title and labels from a topic branch name shaped
