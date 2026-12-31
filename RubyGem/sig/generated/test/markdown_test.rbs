@@ -1,0 +1,15 @@
+# Generated from test/markdown_test.rb with RBS::Inline
+
+class MarkdownTest < Minitest::Test
+  def test_a_table_has_one_line_per_row: () -> untyped
+
+  def test_code_survives_backticks_and_pipes: () -> untyped
+
+  def test_plain_text_has_no_html_and_no_mentions: () -> untyped
+
+  def test_prose_has_one_sentence_per_line: () -> untyped
+
+  def test_long_runs_of_spaces_are_quick: () -> untyped
+
+  def test_plural: () -> untyped
+end
