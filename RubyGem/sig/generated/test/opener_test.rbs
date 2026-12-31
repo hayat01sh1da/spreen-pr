@@ -1,0 +1,18 @@
+# Generated from test/opener_test.rb with RBS::Inline
+
+class OpenerTest < TopicBranchTest
+  def setup: () -> untyped
+
+  def test_the_branch_gives_the_title: () -> untyped
+
+  def test_only_a_pushed_branch_is_opened: () -> untyped
+
+  def test_the_open_pull_request_is_looked_up_by_branch: () -> untyped
+
+  private
+
+  attr_reader client: FakeClient
+
+  # @rbs return: SpreenPr::PullRequest::Opener
+  def opener: () -> SpreenPr::PullRequest::Opener
+end
