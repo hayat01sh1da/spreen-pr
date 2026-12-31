@@ -4,7 +4,9 @@
 require_relative 'spreen_pr/version'
 require_relative 'spreen_pr/application'
 require_relative 'spreen_pr/cli'
+require_relative 'spreen_pr/error'
 require_relative 'spreen_pr/markdown'
+require_relative 'spreen_pr/client'
 
 # Spreens a pull request — the falcon's stoop, then the preen: derives a PR
 # title and labels from a topic branch name shaped

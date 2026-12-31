@@ -1,0 +1,7 @@
+# Generated from test/client_test.rb with RBS::Inline
+
+class ClientTest < Minitest::Test
+  def test_the_client_needs_a_token: () -> untyped
+
+  def test_an_unreachable_server_is_an_error: () -> untyped
+end
