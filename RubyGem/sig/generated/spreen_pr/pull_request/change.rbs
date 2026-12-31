@@ -1,0 +1,62 @@
+# Generated from lib/spreen_pr/pull_request/change.rb with RBS::Inline
+
+module SpreenPr
+  module PullRequest
+    # One file of the diff.
+    class Change
+      CODE: ::Regexp
+
+      DEFINITION: ::Regexp
+
+      TEST: ::Regexp
+
+      attr_reader kind: String
+
+      attr_reader path: String
+
+      attr_reader old_path: String
+
+      attr_reader added: Array[String]
+
+      attr_reader removed: Array[String]
+
+      # @rbs kind: String
+      # @rbs path: String
+      # @rbs old_path: String
+      # @rbs patch: String
+      # @rbs return: void
+      def initialize: (kind: String, path: String, old_path: String, patch: String) -> void
+
+      # @rbs return: bool
+      def binary?: () -> bool
+
+      # @rbs return: bool
+      def test?: () -> bool
+
+      # @rbs return: bool
+      def added?: () -> bool
+
+      # @rbs return: bool
+      def deleted?: () -> bool
+
+      # @rbs return: bool
+      def renamed?: () -> bool
+
+      # The names defined on both sides are the ones whose definition changed.
+      # Names with a leading underscore are private and left out.
+      # @rbs return: Hash[String, Array[String]]
+      def definitions: () -> Hash[String, Array[String]]
+
+      private
+
+      # The changed lines, without the file headers before the first hunk.
+      # @rbs patch: String
+      # @rbs return: Array[String]
+      def hunks: (String patch) -> Array[String]
+
+      # @rbs lines: Array[String]
+      # @rbs return: Array[String]
+      def names: (Array[String] lines) -> Array[String]
+    end
+  end
+end
