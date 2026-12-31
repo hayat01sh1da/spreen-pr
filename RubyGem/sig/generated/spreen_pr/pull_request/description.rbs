@@ -1,0 +1,90 @@
+# Generated from lib/spreen_pr/pull_request/description.rb with RBS::Inline
+
+module SpreenPr
+  module PullRequest
+    # Writes the description from what git knows: the commits say why, the
+    # diff says what. A reason nobody wrote down is left as a comment.
+    class Description
+      ROW_LIMIT: ::Integer
+
+      COMMIT_LIMIT: ::Integer
+
+      REFERENCE_LIMIT: ::Integer
+
+      PROSE_LIMIT: ::Integer
+
+      BODY_LIMIT: ::Integer
+
+      TRAILER: ::Regexp
+
+      LIST: ::Regexp
+
+      NO_REASON: ::String
+
+      # @rbs title: String
+      # @rbs head: String
+      # @rbs base: String
+      # @rbs slug: String
+      # @rbs commits: Array[Repository::Commit]
+      # @rbs changes: Array[Change]
+      # @rbs sizes: ^(Change) -> [Integer, Integer]
+      # @rbs return: void
+      def initialize: (title: String, head: String, base: String, slug: String, commits: Array[Repository::Commit], changes: Array[Change], sizes: ^(Change) -> [ Integer, Integer ]) -> void
+
+      # @rbs template: Template
+      # @rbs return: String
+      def render: (Template template) -> String
+
+      private
+
+      attr_reader title: String
+
+      attr_reader head: String
+
+      attr_reader base: String
+
+      attr_reader slug: String
+
+      attr_reader commits: Array[Repository::Commit]
+
+      attr_reader changes: Array[Change]
+
+      attr_reader sizes: ^(Change) -> [ Integer, Integer ]
+
+      # @rbs return: String
+      def overview: () -> String
+
+      # The bodies of the commit messages, without their trailers.
+      # @rbs return: String
+      def reasons: () -> String
+
+      # @rbs text: String
+      # @rbs return: String?
+      def paragraph: (String text) -> String?
+
+      # @rbs return: String
+      def table: () -> String
+
+      # @rbs return: String
+      def summary: () -> String
+
+      # @rbs return: String
+      def kinds: () -> String
+
+      # @rbs list: Array[Change]
+      # @rbs return: String
+      def totals: (Array[Change] list) -> String
+
+      # @rbs return: String
+      def references: () -> String
+
+      # The issue number in a branch such as `user/issue-89/service/topic`.
+      # @rbs return: String?
+      def issue: () -> String?
+
+      # @rbs path: String
+      # @rbs return: String
+      def encode: (String path) -> String
+    end
+  end
+end
