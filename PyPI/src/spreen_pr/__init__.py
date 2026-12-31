@@ -1,11 +1,12 @@
 """Spreens a pull request — the falcon's stoop, then the preen: derives a
 PR title and labels from a topic branch name shaped
 ``{user}/{issue}/{category}/{summary}`` (with a hotfix special case) and
-prints them as plain text or JSON."""
+prints them as plain text or JSON, or opens the pull request with a
+description written from the diff."""
 
 from .application import Application
 
-__version__ = '0.1.3'
+__version__ = '0.2.0'
 
 __all__ = [
     'Application',
