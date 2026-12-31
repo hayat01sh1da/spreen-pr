@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "spreen-pr"
-version = "0.1.3"
+version = "0.2.0"
 description = "Open a pull request with a title from the branch name and a description from the diff."
 readme = "README.md"
 license = "MIT"
