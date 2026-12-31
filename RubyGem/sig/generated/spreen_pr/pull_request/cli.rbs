@@ -1,0 +1,59 @@
+# Generated from lib/spreen_pr/pull_request/cli.rb with RBS::Inline
+
+module SpreenPr
+  module PullRequest
+    # Command line interface behind the `pr-open` executable.
+    class CLI
+      # @rbs argv: Array[String]
+      # @rbs client: untyped
+      # @rbs return: Integer
+      def self.start: (?Array[String] argv, ?client: untyped) -> Integer
+
+      # @rbs argv: Array[String]
+      # @rbs client: untyped
+      # @rbs return: void
+      def initialize: (Array[String] argv, untyped client) -> void
+
+      # @rbs return: Integer
+      def run: () -> Integer
+
+      private
+
+      attr_reader argv: Array[String]
+
+      attr_reader client: untyped
+
+      attr_reader options: Hash[Symbol, untyped]
+
+      attr_reader assignees: Array[String]
+
+      attr_reader action: Symbol
+
+      # @rbs return: void
+      def open_pull_request: () -> void
+
+      # @rbs opener: Opener
+      # @rbs return: void
+      def create: (Opener opener) -> void
+
+      # @rbs opener: Opener
+      # @rbs pull: Hash[String, untyped]
+      # @rbs return: void
+      def keep: (Opener opener, Hash[String, untyped] pull) -> void
+
+      # Step outputs for the workflow that runs the command.
+      # @rbs **outputs: untyped
+      # @rbs return: void
+      def write_outputs: (**untyped outputs) -> void
+
+      # @rbs return: void
+      def print_version: () -> void
+
+      # @rbs return: void
+      def print_help: () -> void
+
+      # @rbs return: OptionParser
+      def parser: () -> OptionParser
+    end
+  end
+end

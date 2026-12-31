@@ -7,11 +7,11 @@ Gem::Specification.new do |spec|
   spec.version = SpreenPr::VERSION
   spec.authors = ['hayat01sh1da']
 
-  spec.summary     = 'Spreen your pull request: print a PR title with labels derived from the topic branch name.'
+  spec.summary     = 'Spreen your pull request: open it with a title from the branch and a description from the diff.'
   spec.description = "Spreen — the falcon's stoop, then the preen. Derives a pull request title and labels " \
                      'from a topic branch name shaped {user}/{issue}/{category}/{summary} (with a hotfix ' \
-                     'special case) and prints them as plain text or JSON via the pr-title CLI, defaulting ' \
-                     'to the current git branch.'
+                     'special case) and prints them as plain text or JSON via the pr-title CLI. The pr-open CLI ' \
+                     'opens the pull request, with a description written from the diff and the template.'
   spec.homepage = 'https://github.com/hayat01sh1da/spreen-pr'
   spec.license  = 'MIT'
   spec.required_ruby_version = '>= 3.4'
@@ -24,6 +24,6 @@ Gem::Specification.new do |spec|
 
   spec.files         = Dir['exe/*', 'lib/**/*.rb', 'sig/**/*.rbs', 'README.md', 'LICENSE.txt']
   spec.bindir        = 'exe'
-  spec.executables   = ['pr-title']
+  spec.executables   = %w[pr-open pr-title]
   spec.require_paths = ['lib']
 end
