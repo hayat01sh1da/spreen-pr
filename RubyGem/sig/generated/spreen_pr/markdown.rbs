@@ -1,0 +1,35 @@
+# Generated from lib/spreen_pr/markdown.rb with RBS::Inline
+
+module SpreenPr
+  # Markdown fragments the description is made of.
+  module Markdown
+    CELL_LIMIT: ::Integer
+
+    # @rbs headings: Array[String]
+    # @rbs rows: Array[Array[String]]
+    # @rbs return: String
+    def self?.table: (Array[String] headings, Array[Array[String]] rows) -> String
+
+    # A code span that survives backticks and pipes. Inside a table no escape
+    # keeps every pipe intact, so text with one is spelled out in HTML.
+    # @rbs text: String
+    # @rbs return: String
+    def self?.code: (String text) -> String
+
+    # Text from a commit message: no table breaks, no HTML and no mentions,
+    # so that `@types/node` does not notify anybody.
+    # @rbs text: String
+    # @rbs return: String
+    def self?.plain: (String text) -> String
+
+    # One sentence per line, each ending with a Markdown line break.
+    # @rbs paragraph: String
+    # @rbs return: String
+    def self?.prose: (String paragraph) -> String
+
+    # @rbs count: Integer
+    # @rbs noun: String
+    # @rbs return: String
+    def self?.plural: (Integer count, String noun) -> String
+  end
+end
