@@ -17,3 +17,30 @@ Naming/FileName:
   # lib/spreen-pr.rb mirrors the gem name so `require 'spreen-pr'` works.
   Exclude:
     - lib/spreen-pr.rb
+
+# The classes that assemble the pull request descriptions branch on many small
+# optional parts; splitting them further would scatter one table row.
+Metrics/AbcSize:
+  Max: 32
+
+Metrics/ClassLength:
+  Max: 120
+
+Metrics/ModuleLength:
+  Max: 120
+
+Metrics/CyclomaticComplexity:
+  Max: 10
+
+Metrics/MethodLength:
+  Max: 20
+
+Metrics/ParameterLists:
+  CountKeywordArgs: false
+
+Metrics/PerceivedComplexity:
+  Max: 10
+
+Minitest/MultipleAssertions:
+  # The report tests check one rendered description from several angles.
+  Max: 8
