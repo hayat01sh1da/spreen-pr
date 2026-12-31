@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "spreen-pr"
 version = "0.1.3"
-description = "Print a pull request title with labels derived from the topic branch name."
+description = "Open a pull request with a title from the branch name and a description from the diff."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE.txt"]
@@ -27,6 +27,7 @@ Source = "https://github.com/hayat01sh1da/spreen-pr"
 Changelog = "https://github.com/hayat01sh1da/spreen-pr/blob/master/CHANGELOG.md"
 
 [project.scripts]
+pr-open = "spreen_pr.pull_request.cli:main"
 pr-title = "spreen_pr.cli:main"
 
 [tool.setuptools.packages.find]
