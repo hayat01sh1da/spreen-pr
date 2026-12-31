@@ -1,0 +1,49 @@
+# Generated from test/test_helper.rb with RBS::Inline
+
+# Answers like the GitHub API and remembers what it was asked.
+class FakeClient
+  attr_reader calls: Array[untyped]
+
+  # @rbs open_pulls: Array[untyped]
+  # @rbs assignable: Array[String]
+  # @rbs return: void
+  def initialize: (?open_pulls: Array[untyped], ?assignable: Array[String]) -> void
+
+  # @rbs path: String
+  # @rbs return: untyped
+  def get: (String path) -> untyped
+
+  # @rbs path: String
+  # @rbs payload: Hash[Symbol, untyped]
+  # @rbs return: untyped
+  def post: (String path, Hash[Symbol, untyped] payload) -> untyped
+
+  # @rbs path: String
+  # @rbs payload: Hash[Symbol, untyped]
+  # @rbs return: untyped
+  def patch: (String path, Hash[Symbol, untyped] payload) -> untyped
+end
+
+# A pushed topic branch next to its remote.
+class TopicBranchTest < Minitest::Test
+  BRANCH: ::String
+
+  def setup: () -> untyped
+
+  def teardown: () -> untyped
+
+  private
+
+  attr_reader root: String
+
+  attr_reader work: String
+
+  # @rbs files: Hash[String, String]
+  # @rbs message: String
+  # @rbs return: void
+  def commit: (Hash[String, String] files, String message) -> void
+
+  # @rbs *arguments: String
+  # @rbs return: void
+  def git: (*String) -> void
+end

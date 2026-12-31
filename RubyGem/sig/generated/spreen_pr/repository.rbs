@@ -1,0 +1,84 @@
+# Generated from lib/spreen_pr/repository.rb with RBS::Inline
+
+module SpreenPr
+  # The git repository the pull request is opened from. Only reads: it never
+  # commits or pushes.
+  class Repository
+    class Commit < Struct[untyped]
+      attr_accessor subject(): untyped
+
+      attr_accessor body(): untyped
+
+      attr_accessor files(): untyped
+
+      def self.new: (?untyped subject, ?untyped body, ?untyped files) -> instance
+                  | (?subject: untyped, ?body: untyped, ?files: untyped) -> instance
+    end
+
+    attr_reader root: String
+
+    # @rbs root: String
+    # @rbs return: void
+    def initialize: (?String root) -> void
+
+    # @rbs return: String
+    def branch: () -> String
+
+    # The default branch of the remote, as far as the clone knows it.
+    # @rbs return: String
+    def default_branch: () -> String
+
+    # `owner/name` on GitHub.
+    # @rbs return: String
+    def slug: () -> String
+
+    # The commit of a branch, the remote copy first.
+    # @rbs name: String
+    # @rbs return: String?
+    def commit: (String name) -> String?
+
+    # @rbs return: String
+    def head_commit: () -> String
+
+    # What the remote has for the branch right now, nil when it is not pushed.
+    # @rbs name: String
+    # @rbs return: String?
+    def pushed_commit: (String name) -> String?
+
+    # The commit both branches have in common.
+    # @rbs base: String
+    # @rbs head: String
+    # @rbs return: String
+    def merge_base: (String base, String head) -> String
+
+    # @rbs from: String
+    # @rbs to: String
+    # @rbs return: Array[Commit]
+    def commits: (String from, String to) -> Array[Commit]
+
+    # @rbs from: String
+    # @rbs to: String
+    # @rbs return: Array[PullRequest::Change]
+    def changes: (String from, String to) -> Array[PullRequest::Change]
+
+    # The number of lines a file has in a commit.
+    # @rbs commit: String
+    # @rbs path: String
+    # @rbs return: Integer
+    def line_count: (String commit, String path) -> Integer
+
+    # @rbs path: String
+    # @rbs return: String?
+    def read: (String path) -> String?
+
+    private
+
+    # @rbs *arguments: String
+    # @rbs return: String
+    def git: (*String arguments) -> String
+
+    # @rbs *arguments: String
+    # @rbs return: String?
+    def try: (*String) -> String?
+  end
+end

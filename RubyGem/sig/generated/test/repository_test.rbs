@@ -1,0 +1,16 @@
+# Generated from test/repository_test.rb with RBS::Inline
+
+class RepositoryTest < TopicBranchTest
+  def test_the_remote_names_the_repository: () -> untyped
+
+  def test_commits_and_changes_since_the_base: () -> untyped
+
+  def test_only_a_pushed_branch_is_on_the_remote: () -> untyped
+
+  def test_an_unknown_base_is_an_error: () -> untyped
+
+  private
+
+  # @rbs return: SpreenPr::Repository
+  def repository: () -> SpreenPr::Repository
+end
