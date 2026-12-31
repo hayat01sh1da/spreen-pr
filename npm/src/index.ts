@@ -11,6 +11,8 @@ export type { API, ClientOptions } from './client.ts';
 export { SpreenPrError } from './error.ts';
 export { Change } from './pull-request/change.ts';
 export { Description } from './pull-request/description.ts';
+export { Opener } from './pull-request/opener.ts';
+export type { OpenerOptions, PullRequest } from './pull-request/opener.ts';
 export { Template } from './pull-request/template.ts';
 export { Repository } from './repository.ts';
 export type { Commit } from './repository.ts';
