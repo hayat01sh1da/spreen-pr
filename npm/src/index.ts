@@ -7,4 +7,5 @@
  */
 export { Application } from './application.ts';
 export { SpreenPrError } from './error.ts';
+export { Change } from './pull-request/change.ts';
 export { VERSION } from './version.ts';
