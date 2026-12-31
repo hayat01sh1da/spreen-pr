@@ -5,4 +5,6 @@
  * prints them as plain text or JSON, or opens the pull request with a
  * description written from the diff.
  */
+export { Application } from './application.ts';
+export { SpreenPrError } from './error.ts';
 export { VERSION } from './version.ts';
