@@ -7,6 +7,7 @@ require_relative 'spreen_pr/cli'
 require_relative 'spreen_pr/error'
 require_relative 'spreen_pr/markdown'
 require_relative 'spreen_pr/client'
+require_relative 'spreen_pr/repository'
 require_relative 'spreen_pr/pull_request/change'
 
 # Spreens a pull request — the falcon's stoop, then the preen: derives a PR
