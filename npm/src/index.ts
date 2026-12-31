@@ -6,6 +6,7 @@
  * description written from the diff.
  */
 export { Application } from './application.ts';
+export { CLI } from './cli.ts';
 export { Client } from './client.ts';
 export type { API, ClientOptions } from './client.ts';
 export { SpreenPrError } from './error.ts';
@@ -16,4 +17,5 @@ export type { OpenerOptions, PullRequest } from './pull-request/opener.ts';
 export { Template } from './pull-request/template.ts';
 export { Repository } from './repository.ts';
 export type { Commit } from './repository.ts';
+export type { Output, Streams } from './streams.ts';
 export { VERSION } from './version.ts';
