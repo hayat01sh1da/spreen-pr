@@ -1,0 +1,15 @@
+# Generated from test/change_test.rb with RBS::Inline
+
+class ChangeTest < Minitest::Test
+  # @rbs patch: String
+  # @rbs kind: String
+  # @rbs path: String
+  # @rbs return: SpreenPr::PullRequest::Change
+  def change: (String patch, ?kind: String, ?path: String) -> SpreenPr::PullRequest::Change
+
+  def test_the_file_headers_are_not_changed_lines: () -> untyped
+
+  def test_definitions_are_sorted_by_what_happened: () -> untyped
+
+  def test_tests_and_binary_files_are_recognised: () -> untyped
+end

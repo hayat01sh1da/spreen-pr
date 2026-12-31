@@ -1,0 +1,14 @@
+# Generated from test/description_test.rb with RBS::Inline
+
+class DescriptionTest < TopicBranchTest
+  def test_the_commits_say_why_and_the_diff_says_what: () -> untyped
+
+  def test_the_references_escape_the_file_names: () -> untyped
+
+  def test_a_missing_reason_is_left_as_a_comment: () -> untyped
+
+  private
+
+  # @rbs return: String
+  def description: () -> String
+end

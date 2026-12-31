@@ -10,10 +10,12 @@
 
 <img src="./assets/spreen-pr-icon.svg" align="center" width="300" alt="spreen-pr: an origami falcon stooping from the branch tip into the golden merge across a falcon's-eye stone, leaving it preened clean" />
 
-Derives a pull request title and labels from a topic branch name that follows the `{user}/{issue}/{category}/{summary}` convention, ready to paste into the PR form.
+Turns a topic branch into a pull request.  
+`pr-title` derives the title and the labels from a branch name that follows the `{user}/{issue}/{category}/{summary}` convention.  
+`pr-open` opens the pull request with that title, a description written from the diff and your template, and its author as assignee.
 
 The tool ships twice with identical behaviour: as the RubyGems gem **`spreen-pr`** and as the PyPI library **`spreen-pr`**.  
-Both install the same `pr-title` command.
+Both install the same two commands.
 
 ## 1. Origin of the Name
 
@@ -52,8 +54,17 @@ $ pr-title hayat01sh1da/issue-90/hotfix/service/fix_login_crash --format json
 {"title":"[Hotfix][service] Fix Login Crash","labels":["Hotfix","service"]}
 ```
 
-Run `pr-title --help` for the full flag list; `--version` prints the version.  
-Both packages also expose the logic as a library — see the per-language READMEs in § 4.
+Push the branch and open its pull request, or look at the result first with `--dry-run`:
+
+```command
+$ git push -u origin hayat01sh1da/issue-89/service/improve-onboarding-flow
+$ pr-open --dry-run
+$ GH_TOKEN=... pr-open
+Opened https://github.com/hayat01sh1da/spreen-pr/pull/90
+```
+
+Run either command with `--help` for the full flag list; `--version` prints the version.  
+Both packages also expose the logic as a library — see the per-language READMEs in § 6.
 
 ## 3. Branch-Name Convention
 
@@ -80,13 +91,38 @@ The `{category}` becomes the PR label verbatim; `hotfix` additionally becomes a 
 
 Branch names that do not match the shape fail with a clear error instead of producing a broken title.
 
-## 4. Development
+## 4. Pull Request Descriptions
+
+`pr-open` fills in the sections of `.github/PULL_REQUEST_TEMPLATE.md` that it knows by their heading, and leaves every other part as written.  
+Without a template it uses these four sections:
+
+|Section |Headings that contain |Content |
+|:-|:-|:-|
+|Overview |overview, description, purpose, background |The topic, and the reasons given in the commit messages |
+|Key Changes & Differences |change, difference |One row per file: before, after, and what is added, changed or removed |
+|Summary |summary |The commits, the number of files and lines, and whether tests changed |
+|References |reference, link |The issue in the branch name, the changed files and the full comparison |
+
+Everything comes from git, so the same branch always gives the same description.  
+A diff does not say *why* it was made: write that in the commit messages, or replace the comment that `pr-open` leaves in the Overview.
+
+- The branch must be pushed first; `pr-open` never commits or pushes.
+- `GH_TOKEN` or `GITHUB_TOKEN` needs write access to pull requests. `--dry-run` needs no token.
+- An open pull request is left alone unless you pass `--update`, which rewrites its description.
+- `--assignee LOGIN` assigns somebody else. GitHub ignores users who cannot be assigned, and `pr-open` tells you who they are.
+
+## 5. GitHub Actions
+
+[PR from Branch](https://github.com/hayat01sh1da/pr-from-branch-action) runs `pr-open` when a topic branch is pushed.  
+[PR Title from Branch](https://github.com/hayat01sh1da/pr-title-from-branch-action) sets the title and the labels of a pull request you open yourself.
+
+## 6. Development
 
 - Common environment: WSL (Ubuntu 25.10)
 - [Ruby implementation](./RubyGem/README.md) — gem sources under [./RubyGem/](./RubyGem/)
 - [Python implementation](./PyPI/README.md) — package sources under [./PyPI/](./PyPI/)
 - Release notes live in [CHANGELOG.md](./CHANGELOG.md)
 
-## 5. Background
+## 7. Background
 
 The story behind the tool: __[Creation of A Shorthand Command to Generate Pull Request Title with Label from a Topic Branch Name](https://hackmd.io/@hayat01sh1da/creation-of-a-shorthand-command-to-generate-pull-request-title-with-label-from-a-topic-branch-name)__

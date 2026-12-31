@@ -1,0 +1,42 @@
+# Generated from lib/spreen_pr/pull_request/template.rb with RBS::Inline
+
+module SpreenPr
+  module PullRequest
+    # A pull request template, split at its `##` headings. A section the tool
+    # knows by its heading is filled in; every other part stays as written.
+    class Template
+      PATHS: Array[String]
+
+      DEFAULT: ::String
+
+      SECTIONS: Hash[Symbol, Regexp]
+
+      # @rbs repository: Repository
+      # @rbs path: String?
+      # @rbs return: Template
+      def self.load: (Repository repository, ?String? path) -> Template
+
+      # @rbs text: String
+      # @rbs return: void
+      def initialize: (String text) -> void
+
+      # @rbs contents: Hash[Symbol, String]
+      # @rbs return: String
+      def fill: (Hash[Symbol, String] contents) -> String
+
+      private
+
+      attr_reader text: String
+
+      # Heading and body pairs. Headings inside comments and code blocks do
+      # not count.
+      # @rbs return: Array[[String, String]]
+      def parts: () -> Array[[ String, String ]]
+
+      # @rbs line: String
+      # @rbs comment: bool
+      # @rbs return: bool
+      def open_comment?: (String line, bool comment) -> bool
+    end
+  end
+end

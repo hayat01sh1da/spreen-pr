@@ -1,0 +1,78 @@
+# Generated from lib/spreen_pr/pull_request/opener.rb with RBS::Inline
+
+module SpreenPr
+  module PullRequest
+    # Opens the pull request of a pushed branch and assigns it.
+    class Opener
+      attr_reader head: String
+
+      attr_reader base: String
+
+      # @rbs repository: Repository
+      # @rbs head: String?
+      # @rbs base: String?
+      # @rbs title: String?
+      # @rbs template: String?
+      # @rbs return: void
+      def initialize: (Repository repository, ?head: String?, ?base: String?, ?title: String?, ?template: String?) -> void
+
+      # @rbs return: String
+      def title: () -> String
+
+      # @rbs return: String
+      def body: () -> String
+
+      # @rbs return: bool
+      def changed?: () -> bool
+
+      # The open pull request of the branch.
+      # @rbs client: untyped
+      # @rbs return: Hash[String, untyped]?
+      def existing: (untyped client) -> Hash[String, untyped]?
+
+      # Without assignees, whoever opened the pull request is assigned.
+      # @rbs client: untyped
+      # @rbs assignees: Array[String]
+      # @rbs draft: bool
+      # @rbs return: [Hash[String, untyped], Array[String]]
+      def open: (untyped client, ?assignees: Array[String], ?draft: bool) -> [ Hash[String, untyped], Array[String] ]
+
+      # @rbs client: untyped
+      # @rbs pull: Hash[String, untyped]
+      # @rbs return: Hash[String, untyped]
+      def update: (untyped client, Hash[String, untyped] pull) -> Hash[String, untyped]
+
+      private
+
+      attr_reader repository: Repository
+
+      # @rbs return: Array[Change]
+      def changes: () -> Array[Change]
+
+      # @rbs return: String
+      def from: () -> String
+
+      # The checked-out commit when the branch is checked out, as in CI.
+      # @rbs return: String
+      def to: () -> String
+
+      # @rbs return: bool
+      def current?: () -> bool
+
+      # @rbs sha: String?
+      # @rbs return: String
+      def checked: (String? sha) -> String
+
+      # @rbs return: void
+      def ensure_pushed: () -> void
+
+      # GitHub ignores users who cannot be assigned, so the answer is compared
+      # with the request.
+      # @rbs client: untyped
+      # @rbs number: Integer
+      # @rbs wanted: Array[String]
+      # @rbs return: Array[String]
+      def assign: (untyped client, Integer number, Array[String] wanted) -> Array[String]
+    end
+  end
+end
