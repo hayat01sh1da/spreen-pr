@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "spreen-pr"
-version = "0.2.0"
+version = "1.0.0"
 description = "Open a pull request with a title from the branch name and a description from the diff."
 readme = "README.md"
 license = "MIT"
@@ -13,7 +13,7 @@ authors = [{ name = "hayat01sh1da" }]
 requires-python = ">=3.10"
 keywords = ["github", "pull-request", "title", "label", "branch"]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 5 - Production/Stable",
     "Environment :: Console",
     "Intended Audience :: Developers",
     "Operating System :: OS Independent",
