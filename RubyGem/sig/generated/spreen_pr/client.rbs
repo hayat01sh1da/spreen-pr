@@ -1,0 +1,48 @@
+# Generated from lib/spreen_pr/client.rb with RBS::Inline
+
+module SpreenPr
+  # The part of the GitHub API a pull request needs. It follows no redirects,
+  # so the token only ever reaches the API itself.
+  class Client
+    # @rbs token: String?
+    # @rbs url: String
+    # @rbs timeout: Integer
+    # @rbs return: void
+    def initialize: (?token: String?, ?url: String, ?timeout: Integer) -> void
+
+    # @rbs path: String
+    # @rbs return: untyped
+    def get: (String path) -> untyped
+
+    # @rbs path: String
+    # @rbs payload: Hash[Symbol, untyped]
+    # @rbs return: untyped
+    def post: (String path, Hash[Symbol, untyped] payload) -> untyped
+
+    # @rbs path: String
+    # @rbs payload: Hash[Symbol, untyped]
+    # @rbs return: untyped
+    def patch: (String path, Hash[Symbol, untyped] payload) -> untyped
+
+    private
+
+    attr_reader token: String?
+
+    attr_reader url: String
+
+    attr_reader timeout: Integer
+
+    # @rbs verb: untyped
+    # @rbs path: String
+    # @rbs payload: Hash[Symbol, untyped]?
+    # @rbs return: untyped
+    def call: (untyped verb, String path, ?Hash[Symbol, untyped]? payload) -> untyped
+
+    # @rbs return: Hash[String, String]
+    def headers: () -> Hash[String, String]
+
+    # @rbs response: untyped
+    # @rbs return: untyped
+    def parse: (untyped response) -> untyped
+  end
+end
