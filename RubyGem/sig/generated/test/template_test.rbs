@@ -1,0 +1,11 @@
+# Generated from test/template_test.rb with RBS::Inline
+
+class TemplateTest < TopicBranchTest
+  CONTENTS: Hash[Symbol, String]
+
+  def test_known_sections_are_filled_and_the_rest_is_kept: () -> untyped
+
+  def test_the_template_of_the_repository_comes_first: () -> untyped
+
+  def test_a_missing_template_is_an_error: () -> untyped
+end
