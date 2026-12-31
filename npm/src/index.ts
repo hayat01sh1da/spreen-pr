@@ -10,4 +10,6 @@ export { Client } from './client.ts';
 export type { API, ClientOptions } from './client.ts';
 export { SpreenPrError } from './error.ts';
 export { Change } from './pull-request/change.ts';
+export { Repository } from './repository.ts';
+export type { Commit } from './repository.ts';
 export { VERSION } from './version.ts';
