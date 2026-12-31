@@ -8,6 +8,14 @@ target :app do
   signature 'sig'
 
   library 'json'
+  library 'net-http'
+  library 'openssl'
+  library 'socket'
+  library 'uri'
+  library 'open3'
+  library 'erb'
+  library 'fileutils'
+  library 'tmpdir'
   library 'optparse'
   library 'minitest'
 
