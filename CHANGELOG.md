@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).  
 One repository hosts two packages, so releases are tagged per ecosystem (`ruby-vX.Y.Z` for the RubyGems gem, `python-vX.Y.Z` for the PyPI library).
 
+## 0.2.0 - 2026-12-31
+
+### 1. Added
+
+- `pr-open` opens the pull request of a pushed topic branch: the title comes from the branch name, the description from the diff, the commit messages and the pull request template, and its author is assigned (Ruby and Python).
+- `--dry-run` and `--body PATH` show the description without opening anything; `--update` rewrites the description of an open pull request.
+
 ## 0.1.3 - 2026-12-31
 
 A maintenance release for both packages — the `pr-title` CLI and the library behaviour are unchanged from 0.1.2.
