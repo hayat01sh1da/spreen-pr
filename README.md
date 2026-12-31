@@ -1,3 +1,4 @@
+[![Actions Status: CI - npm](https://github.com/hayat01sh1da/spreen-pr/workflows/CI%20-%20npm/badge.svg)](https://github.com/hayat01sh1da/spreen-pr/actions?query=workflow%3A%22CI%20-%20npm%22)
 [![Actions Status: CI - PyPI](https://github.com/hayat01sh1da/spreen-pr/workflows/CI%20-%20PyPI/badge.svg)](https://github.com/hayat01sh1da/spreen-pr/actions?query=workflow%3A%22CI%20-%20PyPI%22)
 [![Actions Status: CI - RubyGem](https://github.com/hayat01sh1da/spreen-pr/workflows/CI%20-%20RubyGem/badge.svg)](https://github.com/hayat01sh1da/spreen-pr/actions?query=workflow%3A%22CI%20-%20RubyGem%22)
 [![Actions Status: CodeQL](https://github.com/hayat01sh1da/spreen-pr/workflows/CodeQL/badge.svg)](https://github.com/hayat01sh1da/spreen-pr/actions?query=workflow%3A%22CodeQL%22)
@@ -15,8 +16,8 @@ Turns a topic branch into a pull request.
 `pr-title` derives the title and the labels from a branch name that follows the `{user}/{issue}/{category}/{summary}` convention.  
 `pr-open` opens the pull request with that title, a description written from the diff and your template, and its author as assignee.
 
-The tool ships twice with identical behaviour: as the RubyGems gem **`spreen-pr`** and as the PyPI library **`spreen-pr`**.  
-Both install the same two commands.
+The tool ships three times with identical behaviour: as the RubyGems gem, the PyPI library and the npm package **`spreen-pr`**.  
+All of them install the same two commands.
 
 ## 1. Origin of the Name
 
@@ -28,7 +29,7 @@ spreen-pr is part of the `spreen-*` toolchain ([spreen-wiki](https://github.com/
 
 ## 2. Quickstart
 
-Install one of the two implementations:
+Install one of the three implementations:
 
 ```command
 $ gem install spreen-pr
@@ -39,6 +40,10 @@ $ pipx install spreen-pr
 ```
 
 (`pip install spreen-pr` works too if you prefer managing the environment yourself.)
+
+```command
+$ npm install --global spreen-pr
+```
 
 Run it inside your topic branch — with no argument the current git branch (`git branch --show-current`) is used, which is the day-to-day case:
 
@@ -65,7 +70,7 @@ Opened https://github.com/hayat01sh1da/spreen-pr/pull/90
 ```
 
 Run either command with `--help` for the full flag list; `--version` prints the version.  
-Both packages also expose the logic as a library — see the per-language READMEs in § 6.
+All packages also expose the logic as a library — see the per-language READMEs in § 6.
 
 ## 3. Branch-Name Convention
 
@@ -122,6 +127,7 @@ A diff does not say *why* it was made: write that in the commit messages, or rep
 - Common environment: WSL (Ubuntu 25.10)
 - [Ruby implementation](./RubyGem/README.md) — gem sources under [./RubyGem/](./RubyGem/)
 - [Python implementation](./PyPI/README.md) — package sources under [./PyPI/](./PyPI/)
+- [Node.js implementation](./npm/README.md) — package sources under [./npm/](./npm/)
 - Release notes live in [CHANGELOG.md](./CHANGELOG.md)
 
 ## 7. Background

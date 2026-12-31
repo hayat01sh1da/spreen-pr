@@ -12,6 +12,7 @@
 | Gemfile           | 4.0.16                             | Per-project dependency manifest; versions install via Bundler.                  |
 | Bundler           | 4.0.16                             | Resolves and installs the gems declared in the Gemfile.                         |
 | Python automation | CPython 3.15.3 (`.python-version`)  | Uses Python stdlib; introduce `requirements.txt` if third-party libs are added. |
+| npm package       | Node.js v26.15.1 (`.node-version`) | Runs on Node.js 22.18 or later; no runtime dependencies.                        |
 
 ## Backward Compatibility
 
