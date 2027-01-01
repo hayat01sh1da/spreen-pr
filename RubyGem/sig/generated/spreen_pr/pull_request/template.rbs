@@ -14,7 +14,7 @@ module SpreenPr
       # @rbs repository: Repository
       # @rbs path: String?
       # @rbs return: Template
-      def self.load: (Repository repository, ?String? path) -> Template
+      def self.load: (repository: Repository, ?path: String?) -> Template
 
       # @rbs text: String
       # @rbs return: void

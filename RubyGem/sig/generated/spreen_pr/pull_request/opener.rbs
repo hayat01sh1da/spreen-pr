@@ -14,7 +14,7 @@ module SpreenPr
       # @rbs title: String?
       # @rbs template: String?
       # @rbs return: void
-      def initialize: (Repository repository, ?head: String?, ?base: String?, ?title: String?, ?template: String?) -> void
+      def initialize: (repository: Repository, ?head: String?, ?base: String?, ?title: String?, ?template: String?) -> void
 
       # @rbs return: String
       def title: () -> String
@@ -35,14 +35,19 @@ module SpreenPr
       # @rbs assignees: Array[String]
       # @rbs draft: bool
       # @rbs return: [Hash[String, untyped], Array[String]]
-      def open: (untyped client, ?assignees: Array[String], ?draft: bool) -> [ Hash[String, untyped], Array[String] ]
+      def open: (client: untyped, ?assignees: Array[String], ?draft: bool) -> [ Hash[String, untyped], Array[String] ]
 
       # @rbs client: untyped
       # @rbs pull: Hash[String, untyped]
       # @rbs return: Hash[String, untyped]
-      def update: (untyped client, Hash[String, untyped] pull) -> Hash[String, untyped]
+      def update: (client: untyped, pull: Hash[String, untyped]) -> Hash[String, untyped]
 
       private
+
+      # The number of lines before and after the change.
+      # @rbs change: Change
+      # @rbs return: [Integer, Integer]
+      def sizes_of: (Change change) -> [ Integer, Integer ]
 
       attr_reader repository: Repository
 

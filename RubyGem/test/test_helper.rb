@@ -30,7 +30,7 @@ class FakeClient
   # @rbs path: String
   # @rbs payload: Hash[Symbol, untyped]
   # @rbs return: untyped
-  def post(path, payload)
+  def post(path:, payload:)
     calls << [:post, path, payload]
     if path.end_with?('/assignees')
       return { 'assignees' => (payload[:assignees] & @assignable).map { |login| { 'login' => login } } }
@@ -42,7 +42,7 @@ class FakeClient
   # @rbs path: String
   # @rbs payload: Hash[Symbol, untyped]
   # @rbs return: untyped
-  def patch(path, payload)
+  def patch(path:, payload:)
     calls << [:patch, path, payload]
     {}
   end

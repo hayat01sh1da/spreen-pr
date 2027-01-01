@@ -12,7 +12,7 @@ module SpreenPr
       # @rbs commits: Array[Repository::Commit]
       # @rbs sizes: ^(Change) -> [Integer, Integer]
       # @rbs return: void
-      def initialize: (Change change, Array[Repository::Commit] commits, ^(Change) -> [ Integer, Integer ] sizes) -> void
+      def initialize: (change: Change, commits: Array[Repository::Commit], sizes: ^(Change) -> [ Integer, Integer ]) -> void
 
       # @rbs return: Array[String]
       def cells: () -> Array[String]

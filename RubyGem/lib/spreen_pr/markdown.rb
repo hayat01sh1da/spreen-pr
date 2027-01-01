@@ -11,7 +11,7 @@ module SpreenPr
     # @rbs headings: Array[String]
     # @rbs rows: Array[Array[String]]
     # @rbs return: String
-    def table(headings, rows)
+    def table(headings:, rows:)
       lines = [headings, *rows].map { |cells| "|#{cells.join(' |')} |\n" }
       lines.insert(1, "|#{':-|' * headings.length}\n").join
     end
@@ -53,7 +53,7 @@ module SpreenPr
     # @rbs count: Integer
     # @rbs noun: String
     # @rbs return: String
-    def plural(count, noun)
+    def plural(count:, noun:)
       "#{count} #{noun}#{'s' unless count == 1}"
     end
   end

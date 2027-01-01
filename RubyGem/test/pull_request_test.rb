@@ -142,7 +142,7 @@ class PullRequestTest < TopicBranchTest
   # @rbs return: untyped
   def pr_open(*argv)
     status = nil
-    out, err = capture_io { status = SpreenPr::PullRequest::CLI.start(argv, client:) }
+    out, err = capture_io { status = SpreenPr::PullRequest::CLI.start(argv:, client:) }
     [out, err, status]
   end
 end

@@ -13,14 +13,14 @@ class RepositoryTest < TopicBranchTest
     commit({ 'version.txt' => "1.1\n" }, "Bump\n\nBecause")
     git('mv', 'gone.txt', 'moved.txt')
     commit({}, 'Move')
-    start   = repository.merge_base('master', 'HEAD')
-    commits = repository.commits(start, 'HEAD')
-    changes = repository.changes(start, 'HEAD')
+    start   = repository.merge_base(base: 'master', head: 'HEAD')
+    commits = repository.commits(from: start, to: 'HEAD')
+    changes = repository.changes(from: start, to: 'HEAD')
 
     assert_equal([['Bump', 'Because', ['version.txt']], ['Move', '', ['gone.txt', 'moved.txt']]], commits.map(&:to_a))
     assert_equal([%w[R gone.txt moved.txt], %w[M version.txt version.txt]],
                  changes.map { |change| [change.kind, change.old_path, change.path] })
-    assert_equal(1, repository.line_count('HEAD', 'version.txt'))
+    assert_equal(1, repository.line_count(commit: 'HEAD', path: 'version.txt'))
   end
 
   def test_only_a_pushed_branch_is_on_the_remote
@@ -31,7 +31,7 @@ class RepositoryTest < TopicBranchTest
   end
 
   def test_an_unknown_base_is_an_error
-    error = assert_raises(SpreenPr::Error) { repository.merge_base('nowhere', 'HEAD') }
+    error = assert_raises(SpreenPr::Error) { repository.merge_base(base: 'nowhere', head: 'HEAD') }
 
     assert_includes(error.message, 'No common history with `nowhere`')
   end

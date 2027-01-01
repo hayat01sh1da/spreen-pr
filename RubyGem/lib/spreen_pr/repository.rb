@@ -7,7 +7,7 @@ module SpreenPr
   # The git repository the pull request is opened from. Only reads: it never
   # commits or pushes.
   class Repository
-    Commit = Struct.new(:subject, :body, :files)
+    Commit = Struct.new(:subject, :body, :files, keyword_init: true)
 
     attr_reader :root #: String
 
@@ -73,7 +73,7 @@ module SpreenPr
     # @rbs base: String
     # @rbs head: String
     # @rbs return: String
-    def merge_base(base, head)
+    def merge_base(base:, head:)
       sha = commit(base)
       common = try('merge-base', sha, head).to_s.strip if sha
       return common if common && !common.empty?
@@ -84,19 +84,19 @@ module SpreenPr
     # @rbs from: String
     # @rbs to: String
     # @rbs return: Array[Commit]
-    def commits(from, to)
+    def commits(from:, to:)
       log = git('log', '--reverse', '--no-merges', '--format=%H%x1f%s%x1f%b%x1e', "#{from}..#{to}")
       log.split("\x1e").map(&:strip).reject(&:empty?).map do |entry|
         sha, subject, body = entry.split("\x1f", 3)
         files = git('diff-tree', '--no-commit-id', '--root', '--name-only', '-r', '-z', sha.to_s).split("\0")
-        Commit.new(subject.to_s, body.to_s.strip, files)
+        Commit.new(subject: subject.to_s, body: body.to_s.strip, files:)
       end
     end
 
     # @rbs from: String
     # @rbs to: String
     # @rbs return: Array[PullRequest::Change]
-    def changes(from, to)
+    def changes(from:, to:)
       range   = ['-M', '--no-ext-diff', '--no-textconv', '--no-color', '--submodule=short', from, to]
       status  = git('diff', '--name-status', '-z', *range).split("\0")
       patches = git('diff', '--unified=0', *range).split(/^diff --git /).drop(1)
@@ -112,7 +112,7 @@ module SpreenPr
     # @rbs commit: String
     # @rbs path: String
     # @rbs return: Integer
-    def line_count(commit, path)
+    def line_count(commit:, path:)
       try('show', "#{commit}:#{path}").to_s.lines.length
     end
 

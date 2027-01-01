@@ -11,8 +11,8 @@ module SpreenPr
 
       attr_accessor files(): untyped
 
-      def self.new: (?untyped subject, ?untyped body, ?untyped files) -> instance
-                  | (?subject: untyped, ?body: untyped, ?files: untyped) -> instance
+      def self.new: (?subject: untyped, ?body: untyped, ?files: untyped) -> instance
+                  | ({ ?subject: untyped, ?body: untyped, ?files: untyped }) -> instance
     end
 
     attr_reader root: String
@@ -49,23 +49,23 @@ module SpreenPr
     # @rbs base: String
     # @rbs head: String
     # @rbs return: String
-    def merge_base: (String base, String head) -> String
+    def merge_base: (base: String, head: String) -> String
 
     # @rbs from: String
     # @rbs to: String
     # @rbs return: Array[Commit]
-    def commits: (String from, String to) -> Array[Commit]
+    def commits: (from: String, to: String) -> Array[Commit]
 
     # @rbs from: String
     # @rbs to: String
     # @rbs return: Array[PullRequest::Change]
-    def changes: (String from, String to) -> Array[PullRequest::Change]
+    def changes: (from: String, to: String) -> Array[PullRequest::Change]
 
     # The number of lines a file has in a commit.
     # @rbs commit: String
     # @rbs path: String
     # @rbs return: Integer
-    def line_count: (String commit, String path) -> Integer
+    def line_count: (commit: String, path: String) -> Integer
 
     # @rbs path: String
     # @rbs return: String?

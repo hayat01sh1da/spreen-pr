@@ -11,7 +11,7 @@ class RowTest < Minitest::Test
   # @rbs return: Array[String]
   def cells(kind, patch, old_path: 'a.txt')
     change = SpreenPr::PullRequest::Change.new(kind:, path: 'a.txt', old_path:, patch:)
-    SpreenPr::PullRequest::Row.new(change, [], ->(_) { [3, 4] }).cells
+    SpreenPr::PullRequest::Row.new(change:, commits: [], sizes: ->(_) { [3, 4] }).cells
   end
 
   def test_new_and_removed_files

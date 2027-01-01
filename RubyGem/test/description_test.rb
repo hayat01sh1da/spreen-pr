@@ -31,10 +31,11 @@ class DescriptionTest < TopicBranchTest
   # @rbs return: String
   def description
     repository = SpreenPr::Repository.new(work)
-    start      = repository.merge_base('master', 'HEAD')
+    start      = repository.merge_base(base: 'master', head: 'HEAD')
     SpreenPr::PullRequest::Description.new(
       title: 'Improve Login', head: BRANCH, base: 'master', slug: 'me/tool',
-      commits: repository.commits(start, 'HEAD'), changes: repository.changes(start, 'HEAD'), sizes: ->(_) { [1, 1] }
-    ).render(SpreenPr::PullRequest::Template.load(repository))
+      commits: repository.commits(from: start, to: 'HEAD'), changes: repository.changes(from: start, to: 'HEAD'),
+      sizes: ->(_) { [1, 1] }
+    ).render(SpreenPr::PullRequest::Template.load(repository:))
   end
 end
