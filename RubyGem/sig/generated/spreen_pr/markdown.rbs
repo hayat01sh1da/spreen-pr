@@ -8,7 +8,7 @@ module SpreenPr
     # @rbs headings: Array[String]
     # @rbs rows: Array[Array[String]]
     # @rbs return: String
-    def self?.table: (Array[String] headings, Array[Array[String]] rows) -> String
+    def self?.table: (headings: Array[String], rows: Array[Array[String]]) -> String
 
     # A code span that survives backticks and pipes. Inside a table no escape
     # keeps every pipe intact, so text with one is spelled out in HTML.
@@ -30,6 +30,6 @@ module SpreenPr
     # @rbs count: Integer
     # @rbs noun: String
     # @rbs return: String
-    def self?.plural: (Integer count, String noun) -> String
+    def self?.plural: (count: Integer, noun: String) -> String
   end
 end

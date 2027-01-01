@@ -31,14 +31,14 @@ module SpreenPr
     # @rbs path: String
     # @rbs payload: Hash[Symbol, untyped]
     # @rbs return: untyped
-    def post(path, payload)
+    def post(path:, payload:)
       call(Net::HTTP::Post, path, payload)
     end
 
     # @rbs path: String
     # @rbs payload: Hash[Symbol, untyped]
     # @rbs return: untyped
-    def patch(path, payload)
+    def patch(path:, payload:)
       call(Net::HTTP::Patch, path, payload)
     end
 

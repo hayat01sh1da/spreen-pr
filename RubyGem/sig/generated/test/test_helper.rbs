@@ -16,12 +16,12 @@ class FakeClient
   # @rbs path: String
   # @rbs payload: Hash[Symbol, untyped]
   # @rbs return: untyped
-  def post: (String path, Hash[Symbol, untyped] payload) -> untyped
+  def post: (path: String, payload: Hash[Symbol, untyped]) -> untyped
 
   # @rbs path: String
   # @rbs payload: Hash[Symbol, untyped]
   # @rbs return: untyped
-  def patch: (String path, Hash[Symbol, untyped] payload) -> untyped
+  def patch: (path: String, payload: Hash[Symbol, untyped]) -> untyped
 end
 
 # A pushed topic branch next to its remote.

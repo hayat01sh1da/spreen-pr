@@ -55,7 +55,8 @@ module SpreenPr
       # @rbs return: String
       def overview
         topic  = Markdown.plain(title.sub(/\A(?:\[[^\]]*\])+\s*/, ''))
-        lead   = "**#{topic}**: #{Markdown.plural(commits.length, 'commit')} from `#{head}` into `#{base}`.  \n"
+        count  = Markdown.plural(count: commits.length, noun: 'commit')
+        lead   = "**#{topic}**: #{count} from `#{head}` into `#{base}`.  \n"
         "#{lead}\n#{reasons.empty? ? NO_REASON : reasons}"
       end
 
@@ -81,20 +82,21 @@ module SpreenPr
 
       # @rbs return: String
       def table
-        rows = changes.first(ROW_LIMIT).map { |change| Row.new(change, commits, sizes).cells }
+        rows = changes.first(ROW_LIMIT).map { |change| Row.new(change:, commits:, sizes:).cells }
         rest = changes.drop(ROW_LIMIT)
-        rows << [Markdown.plural(rest.length, 'more file'), '-', '-', totals(rest)] if rest.any?
-        Markdown.table(['Files', 'Before', 'After', 'Changes & Differences'], rows)
+        rows << [Markdown.plural(count: rest.length, noun: 'more file'), '-', '-', totals(rest)] if rest.any?
+        Markdown.table(headings: ['Files', 'Before', 'After', 'Changes & Differences'], rows:)
       end
 
       # @rbs return: String
       def summary
         lines = commits.first(COMMIT_LIMIT).map { |commit| Markdown.plain(commit.subject) }
         more  = commits.length - COMMIT_LIMIT
-        lines << Markdown.plural(more, 'more commit') if more.positive?
-        lines << "#{Markdown.plural(changes.length, 'file')} changed (#{kinds}), #{totals(changes)}"
+        lines << Markdown.plural(count: more, noun: 'more commit') if more.positive?
+        lines << "#{Markdown.plural(count: changes.length, noun: 'file')} changed (#{kinds}), #{totals(changes)}"
         tests = changes.count(&:test?)
-        lines << (tests.zero? ? 'No test files are changed' : "#{Markdown.plural(tests, 'test file')} changed")
+        test_files = Markdown.plural(count: tests, noun: 'test file')
+        lines << (tests.zero? ? 'No test files are changed' : "#{test_files} changed")
         lines.map { |line| "- #{line}\n" }.join
       end
 

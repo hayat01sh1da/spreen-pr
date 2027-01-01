@@ -10,14 +10,14 @@ module SpreenPr
       # @rbs argv: Array[String]
       # @rbs client: untyped
       # @rbs return: Integer
-      def self.start(argv = ARGV, client: Client.new)
-        new(argv, client).run
+      def self.start(argv: ARGV, client: Client.new)
+        new(argv:, client:).run
       end
 
       # @rbs argv: Array[String]
       # @rbs client: untyped
       # @rbs return: void
-      def initialize(argv, client)
+      def initialize(argv:, client:)
         @argv      = argv.dup
         @client    = client
         @options   = {} #: Hash[Symbol, untyped]
@@ -51,7 +51,7 @@ module SpreenPr
 
       # @rbs return: void
       def open_pull_request
-        opener = Opener.new(Repository.new, **options)
+        opener = Opener.new(repository: Repository.new, **options)
         unless opener.changed?
           puts "`#{opener.head}` has no changes against `#{opener.base}`."
           return write_outputs(created: false)
@@ -68,7 +68,7 @@ module SpreenPr
       # @rbs opener: Opener
       # @rbs return: void
       def create(opener)
-        pull, ignored = opener.open(client, assignees:, draft: @draft)
+        pull, ignored = opener.open(client:, assignees:, draft: @draft)
         puts "Opened #{pull['html_url']}"
         warn "Could not assign #{ignored.join(', ')}" if ignored.any?
         write_outputs(created: true, number: pull['number'], url: pull['html_url'], title: opener.title)
@@ -78,7 +78,7 @@ module SpreenPr
       # @rbs pull: Hash[String, untyped]
       # @rbs return: void
       def keep(opener, pull)
-        opener.update(client, pull) if @update
+        opener.update(client:, pull:) if @update
         puts "#{@update ? 'Updated the description of' : 'Already open:'} #{pull['html_url']}"
         write_outputs(created: false, number: pull['number'], url: pull['html_url'], title: pull['title'])
       end

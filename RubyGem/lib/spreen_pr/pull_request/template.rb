@@ -32,7 +32,7 @@ module SpreenPr
       # @rbs repository: Repository
       # @rbs path: String?
       # @rbs return: Template
-      def self.load(repository, path = nil)
+      def self.load(repository:, path: nil)
         return new(PATHS.lazy.filter_map { |name| repository.read(name) }.first || DEFAULT) unless path
 
         new(repository.read(path) || raise(Error, "Template `#{path}` does not exist"))

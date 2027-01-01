@@ -7,12 +7,12 @@ module SpreenPr
       # @rbs argv: Array[String]
       # @rbs client: untyped
       # @rbs return: Integer
-      def self.start: (?Array[String] argv, ?client: untyped) -> Integer
+      def self.start: (?argv: Array[String], ?client: untyped) -> Integer
 
       # @rbs argv: Array[String]
       # @rbs client: untyped
       # @rbs return: void
-      def initialize: (Array[String] argv, untyped client) -> void
+      def initialize: (argv: Array[String], client: untyped) -> void
 
       # @rbs return: Integer
       def run: () -> Integer

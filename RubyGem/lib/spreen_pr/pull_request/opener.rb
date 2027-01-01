@@ -16,7 +16,7 @@ module SpreenPr
       # @rbs title: String?
       # @rbs template: String?
       # @rbs return: void
-      def initialize(repository, head: nil, base: nil, title: nil, template: nil)
+      def initialize(repository:, head: nil, base: nil, title: nil, template: nil)
         @repository = repository
         @head       = head || repository.branch
         @base       = base || repository.default_branch
@@ -33,9 +33,9 @@ module SpreenPr
       # @rbs return: String
       def body
         @body ||= Description.new(
-          title:, head:, base:, slug: repository.slug, commits: repository.commits(from, to), changes:,
-          sizes: ->(change) { [repository.line_count(from, change.old_path), repository.line_count(to, change.path)] }
-        ).render(Template.load(repository, @template))
+          title:, head:, base:, slug: repository.slug, commits: repository.commits(from:, to:), changes:,
+          sizes: ->(change) { sizes_of(change) }
+        ).render(Template.load(repository:, path: @template))
       end
 
       # @rbs return: bool
@@ -57,9 +57,9 @@ module SpreenPr
       # @rbs assignees: Array[String]
       # @rbs draft: bool
       # @rbs return: [Hash[String, untyped], Array[String]]
-      def open(client, assignees: [], draft: false)
+      def open(client:, assignees: [], draft: false)
         ensure_pushed
-        pull = client.post("repos/#{repository.slug}/pulls", { title:, head:, base:, body:, draft: })
+        pull = client.post(path: "repos/#{repository.slug}/pulls", payload: { title:, head:, base:, body:, draft: })
         wanted = assignees.empty? ? [pull.dig('user', 'login')] : assignees
         [pull, assign(client, pull['number'], wanted)]
       end
@@ -67,23 +67,31 @@ module SpreenPr
       # @rbs client: untyped
       # @rbs pull: Hash[String, untyped]
       # @rbs return: Hash[String, untyped]
-      def update(client, pull)
+      def update(client:, pull:)
         ensure_pushed
-        client.patch("repos/#{repository.slug}/pulls/#{pull['number']}", { body: })
+        client.patch(path: "repos/#{repository.slug}/pulls/#{pull['number']}", payload: { body: })
       end
 
       private
+
+      # The number of lines before and after the change.
+      # @rbs change: Change
+      # @rbs return: [Integer, Integer]
+      def sizes_of(change)
+        [repository.line_count(commit: from, path: change.old_path),
+         repository.line_count(commit: to, path: change.path)]
+      end
 
       attr_reader :repository #: Repository
 
       # @rbs return: Array[Change]
       def changes
-        @changes ||= repository.changes(from, to)
+        @changes ||= repository.changes(from:, to:)
       end
 
       # @rbs return: String
       def from
-        @from ||= repository.merge_base(base, to)
+        @from ||= repository.merge_base(base:, head: to)
       end
 
       # The checked-out commit when the branch is checked out, as in CI.
@@ -119,7 +127,8 @@ module SpreenPr
       # @rbs wanted: Array[String]
       # @rbs return: Array[String]
       def assign(client, number, wanted)
-        answer = client.post("repos/#{repository.slug}/issues/#{number}/assignees", { assignees: wanted })
+        answer = client.post(path: "repos/#{repository.slug}/issues/#{number}/assignees",
+                             payload: { assignees: wanted })
         got = answer.fetch('assignees').map { |user| user['login'].downcase }
         wanted.reject { |login| got.include?(login.downcase) }
       rescue Error

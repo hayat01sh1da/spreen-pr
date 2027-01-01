@@ -16,10 +16,10 @@ class OpenerTest < TopicBranchTest
   end
 
   def test_only_a_pushed_branch_is_opened
-    assert_raises(SpreenPr::Error) { opener.open(client) }
+    assert_raises(SpreenPr::Error) { opener.open(client:) }
     assert_empty(client.calls)
     git('push', '--quiet', 'origin', BRANCH)
-    pull, ignored = opener.open(client, assignees: %w[octocat a-bot])
+    pull, ignored = opener.open(client:, assignees: %w[octocat a-bot])
 
     assert_equal([7, ['a-bot']], [pull['number'], ignored])
   end
@@ -36,6 +36,6 @@ class OpenerTest < TopicBranchTest
 
   # @rbs return: SpreenPr::PullRequest::Opener
   def opener
-    SpreenPr::PullRequest::Opener.new(SpreenPr::Repository.new(work))
+    SpreenPr::PullRequest::Opener.new(repository: SpreenPr::Repository.new(work))
   end
 end

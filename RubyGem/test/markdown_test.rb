@@ -6,7 +6,7 @@ require_relative '../lib/spreen_pr'
 
 class MarkdownTest < Minitest::Test
   def test_a_table_has_one_line_per_row
-    assert_equal("|A |B |\n|:-|:-|\n|1 |2 |\n", SpreenPr::Markdown.table(%w[A B], [%w[1 2]]))
+    assert_equal("|A |B |\n|:-|:-|\n|1 |2 |\n", SpreenPr::Markdown.table(headings: %w[A B], rows: [%w[1 2]]))
   end
 
   def test_code_survives_backticks_and_pipes
@@ -28,6 +28,6 @@ class MarkdownTest < Minitest::Test
   end
 
   def test_plural
-    assert_equal(['1 line', '2 lines'], [1, 2].map { |count| SpreenPr::Markdown.plural(count, 'line') })
+    assert_equal(['1 line', '2 lines'], [1, 2].map { |count| SpreenPr::Markdown.plural(count:, noun: 'line') })
   end
 end

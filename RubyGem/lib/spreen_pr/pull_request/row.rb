@@ -12,7 +12,7 @@ module SpreenPr
       # @rbs commits: Array[Repository::Commit]
       # @rbs sizes: ^(Change) -> [Integer, Integer]
       # @rbs return: void
-      def initialize(change, commits, sizes)
+      def initialize(change:, commits:, sizes:)
         @change  = change
         @commits = commits
         @sizes   = sizes
@@ -52,7 +52,7 @@ module SpreenPr
 
       # @rbs return: Array[String]
       def measured
-        sizes.call(change).map { |count| Markdown.plural(count, 'line') }
+        sizes.call(change).map { |count| Markdown.plural(count:, noun: 'line') }
       end
 
       # @rbs return: String
