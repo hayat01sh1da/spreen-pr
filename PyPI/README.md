@@ -97,5 +97,5 @@ Success: no issues found in 6 source files
 
 ```command
 $ python -m build
-$ pipx install ./dist/spreen_pr-1.0.0-py3-none-any.whl
+$ pipx install ./dist/spreen_pr-2.0.0-py3-none-any.whl
 ```
