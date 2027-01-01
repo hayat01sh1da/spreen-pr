@@ -58,8 +58,8 @@ def _write_outputs(**outputs: Any) -> None:
 
 
 def _run(args: argparse.Namespace, client: Client) -> None:
-    opener = Opener(Repository(), args.head, args.base, args.title,
-                    args.template)
+    opener = Opener(repository=Repository(), head=args.head, base=args.base,
+                    title=args.title, template=args.template)
     if not opener.changed:
         print(f'`{opener.head}` has no changes against `{opener.base}`.')
         _write_outputs(created=False)
@@ -75,7 +75,7 @@ def _run(args: argparse.Namespace, client: Client) -> None:
         _create(opener, args, client)
         return
     if args.update:
-        opener.update(client, pull)
+        opener.update(client=client, pull=pull)
     print('Updated the description of' if args.update else 'Already open:',
           pull['html_url'])
     _write_outputs(created=False, number=pull['number'],
@@ -83,7 +83,8 @@ def _run(args: argparse.Namespace, client: Client) -> None:
 
 
 def _create(opener: Opener, args: argparse.Namespace, client: Client) -> None:
-    pull, ignored = opener.open(client, args.assignee, args.draft)
+    pull, ignored = opener.open(
+        client=client, assignees=args.assignee, draft=args.draft)
     print(f'Opened {pull["html_url"]}')
     if ignored:
         print(f'Could not assign {", ".join(ignored)}', file=sys.stderr)
@@ -91,7 +92,8 @@ def _create(opener: Opener, args: argparse.Namespace, client: Client) -> None:
                    title=opener.title)
 
 
-def main(argv: list[str] | None = None, client: Client | None = None) -> int:
+def main(*, argv: list[str] | None = None,
+         client: Client | None = None) -> int:
     args = _build_parser().parse_args(argv)
     try:
         _run(args, client or Client())

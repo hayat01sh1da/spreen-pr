@@ -19,14 +19,15 @@ def test_known_sections_are_filled_and_the_rest_is_kept() -> None:
 
 def test_the_template_of_the_repository_comes_first(work: Work) -> None:
     assert '## 1. Overview\n\nO\n' in \
-        Template.load(Repository()).fill(CONTENTS)
+        Template.load(repository=Repository()).fill(CONTENTS)
 
     work.commit({'.github/PULL_REQUEST_TEMPLATE.md': '## Links\n'}, 'Add')
-    assert Template.load(Repository()).fill(CONTENTS) == '## Links\n\nR\n'
+    assert Template.load(
+        repository=Repository()).fill(CONTENTS) == '## Links\n\nR\n'
 
 
 def test_a_missing_template_is_an_error(work: Work) -> None:
     with pytest.raises(SpreenPrError) as error:
-        Template.load(Repository(), 'nowhere.md')
+        Template.load(repository=Repository(), path='nowhere.md')
 
     assert str(error.value) == 'Template `nowhere.md` does not exist'

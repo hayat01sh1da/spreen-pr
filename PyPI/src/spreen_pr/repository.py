@@ -10,7 +10,7 @@ from .error import SpreenPrError
 from .pull_request.change import Change
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, kw_only=True)
 class Commit:
     subject: str
     body: str
@@ -71,7 +71,7 @@ class Repository:
         answer = self._git('ls-remote', 'origin', f'refs/heads/{name}')
         return answer.split()[0] if answer.strip() else None
 
-    def merge_base(self, base: str, head: str) -> str:
+    def merge_base(self, *, base: str, head: str) -> str:
         """The commit both branches have in common."""
         sha = self.commit(base)
         common = (self._try('merge-base', sha, head) or '').strip() \
@@ -82,7 +82,7 @@ class Repository:
             f'No common history with `{base}`; fetch it first '
             '(actions/checkout needs fetch-depth: 0)')
 
-    def commits(self, start: str, end: str) -> list[Commit]:
+    def commits(self, *, start: str, end: str) -> list[Commit]:
         log = self._git('log', '--reverse', '--no-merges',
                         '--format=%H%x1f%s%x1f%b%x1e', f'{start}..{end}')
         commits = []
@@ -91,11 +91,11 @@ class Repository:
             sha, subject, body = entry.split('\x1f', 2)
             files = self._git('diff-tree', '--no-commit-id', '--root',
                               '--name-only', '-r', '-z', sha).split('\0')
-            commits.append(Commit(subject, body.strip(),
-                                  [file for file in files if file]))
+            commits.append(Commit(subject=subject, body=body.strip(),
+                                  files=[file for file in files if file]))
         return commits
 
-    def changes(self, start: str, end: str) -> list[Change]:
+    def changes(self, *, start: str, end: str) -> list[Change]:
         span = ['-M', '--no-ext-diff', '--no-textconv', '--no-color',
                 '--submodule=short', start, end]
         status = iter(self._git('diff', '--name-status', '-z', *span)
@@ -107,10 +107,11 @@ class Repository:
             kind = next(status)[0]
             old_path = next(status)
             path = next(status) if kind in 'RC' else old_path
-            changes.append(Change(kind, path, old_path, patch))
+            changes.append(
+                Change(kind=kind, path=path, old_path=old_path, patch=patch))
         return changes
 
-    def line_count(self, commit: str, path: str) -> int:
+    def line_count(self, *, commit: str, path: str) -> int:
         """The number of lines a file has in a commit."""
         text = self._try('show', f'{commit}:{path}') or ''
         return text.count('\n') + (not text.endswith('\n') and text != '')

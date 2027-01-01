@@ -7,11 +7,12 @@ from spreen_pr.repository import Repository
 
 def description() -> str:
     repository = Repository()
-    start = repository.merge_base('master', 'HEAD')
+    start = repository.merge_base(base='master', head='HEAD')
     return Description(
-        'Improve Login', BRANCH, 'master', 'me/tool',
-        repository.commits(start, 'HEAD'), repository.changes(start, 'HEAD'),
-        lambda _: (1, 1)).render(Template.load(repository))
+        title='Improve Login', head=BRANCH, base='master', slug='me/tool',
+        commits=repository.commits(start=start, end='HEAD'),
+        changes=repository.changes(start=start, end='HEAD'),
+        sizes=lambda _: (1, 1)).render(Template.load(repository=repository))
 
 
 def test_the_commits_say_why_and_the_diff_says_what(work: Work) -> None:

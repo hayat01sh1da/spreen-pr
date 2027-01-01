@@ -9,7 +9,7 @@ from spreen_pr.repository import Repository
 @pytest.fixture
 def opener(work: Work) -> Opener:
     work.commit({'a': '1\n'}, 'Add')
-    return Opener(Repository())
+    return Opener(repository=Repository())
 
 
 def test_the_branch_gives_the_title(opener: Opener) -> None:
@@ -21,11 +21,11 @@ def test_the_branch_gives_the_title(opener: Opener) -> None:
 def test_only_a_pushed_branch_is_opened(work: Work, opener: Opener) -> None:
     client = FakeClient()
     with pytest.raises(SpreenPrError):
-        opener.open(client, [])
+        opener.open(client=client, assignees=[])
     assert client.calls == []
 
     work.push()
-    pull, ignored = opener.open(client, ['octocat', 'a-bot'])
+    pull, ignored = opener.open(client=client, assignees=['octocat', 'a-bot'])
     assert (pull['number'], ignored) == (7, ['a-bot'])
 
 

@@ -26,7 +26,7 @@ class Description:
     """Writes the description from what git knows: the commits say why, the
     diff says what. A reason nobody wrote down is left as a comment."""
 
-    def __init__(self, title: str, head: str, base: str, slug: str,
+    def __init__(self, *, title: str, head: str, base: str, slug: str,
                  commits: list['Commit'], changes: list[Change],
                  sizes: Sizes) -> None:
         self._title = title
@@ -51,7 +51,7 @@ class Description:
     def _overview(self) -> str:
         topic = markdown.plain(
             re.sub(r'\A(?:\[[^\]]*\])+\s*', '', self._title))
-        commits = markdown.plural(len(self._commits), 'commit')
+        commits = markdown.plural(count=len(self._commits), noun='commit')
         return (f'**{topic}**: {commits} from `{self._head}` into '
                 f'`{self._base}`.  \n\n{self._reasons() or NO_REASON}')
 
@@ -80,25 +80,29 @@ class Description:
             ' '.join(line.strip() for line in lines)))
 
     def _table(self) -> str:
-        rows = [Row(change, self._commits, self._sizes).cells()
+        rows = [Row(change=change, commits=self._commits,
+                    sizes=self._sizes).cells()
                 for change in self._changes[:ROW_LIMIT]]
         rest = self._changes[ROW_LIMIT:]
         if rest:
-            rows.append([markdown.plural(len(rest), 'more file'), '-', '-',
-                         self._totals(rest)])
+            rows.append([markdown.plural(count=len(rest), noun='more file'),
+                         '-', '-', self._totals(rest)])
         return markdown.table(
-            ['Files', 'Before', 'After', 'Changes & Differences'], rows)
+            headings=['Files', 'Before', 'After', 'Changes & Differences'],
+            rows=rows)
 
     def _summary(self) -> str:
         lines = [markdown.plain(commit.subject)
                  for commit in self._commits[:COMMIT_LIMIT]]
         more = len(self._commits) - COMMIT_LIMIT
         if more > 0:
-            lines.append(markdown.plural(more, 'more commit'))
-        lines.append(f'{markdown.plural(len(self._changes), "file")} changed '
+            lines.append(markdown.plural(count=more, noun='more commit'))
+        files = markdown.plural(count=len(self._changes), noun='file')
+        lines.append(f'{files} changed '
                      f'({self._kinds()}), {self._totals(self._changes)}')
         tests = sum(change.is_test for change in self._changes)
-        lines.append(f'{markdown.plural(tests, "test file")} changed'
+        test_files = markdown.plural(count=tests, noun='test file')
+        lines.append(f'{test_files} changed'
                      if tests else 'No test files are changed')
         return ''.join(f'- {line}\n' for line in lines)
 

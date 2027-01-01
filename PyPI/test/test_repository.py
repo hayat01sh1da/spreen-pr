@@ -18,16 +18,16 @@ def test_commits_and_changes_since_the_base(work: Work) -> None:
     work.git('mv', 'gone.txt', 'moved.txt')
     work.commit({}, 'Move')
     repository = Repository()
-    start = repository.merge_base('master', 'HEAD')
+    start = repository.merge_base(base='master', head='HEAD')
 
     assert [(commit.subject, commit.body, commit.files)
-            for commit in repository.commits(start, 'HEAD')] == [
+            for commit in repository.commits(start=start, end='HEAD')] == [
         ('Bump', 'Because', ['version.txt']),
         ('Move', '', ['gone.txt', 'moved.txt'])]
     assert [(change.kind, change.old_path, change.path)
-            for change in repository.changes(start, 'HEAD')] == [
+            for change in repository.changes(start=start, end='HEAD')] == [
         ('R', 'gone.txt', 'moved.txt'), ('M', 'version.txt', 'version.txt')]
-    assert repository.line_count('HEAD', 'version.txt') == 1
+    assert repository.line_count(commit='HEAD', path='version.txt') == 1
 
 
 def test_only_a_pushed_branch_is_on_the_remote(work: Work) -> None:
@@ -41,4 +41,4 @@ def test_only_a_pushed_branch_is_on_the_remote(work: Work) -> None:
 def test_an_unknown_base_is_an_error(work: Work) -> None:
     with pytest.raises(SpreenPrError,
                        match='No common history with `nowhere`'):
-        Repository().merge_base('nowhere', 'HEAD')
+        Repository().merge_base(base='nowhere', head='HEAD')
