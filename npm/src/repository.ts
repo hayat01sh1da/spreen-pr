@@ -62,7 +62,7 @@ export class Repository {
   }
 
   /** The commit both branches have in common. */
-  mergeBase(base: string, head: string): string {
+  mergeBase({ base, head }: { base: string; head: string }): string {
     const sha = this.commit(base);
     const common = sha && this.#try('merge-base', sha, head).trim();
     if (common) return common;
@@ -72,7 +72,7 @@ export class Repository {
     );
   }
 
-  commits(from: string, to: string): Commit[] {
+  commits({ from, to }: { from: string; to: string }): Commit[] {
     const log = this.#git('log', '--reverse', '--no-merges', '--format=%H%x1f%s%x1f%b%x1e', `${from}..${to}`);
     return log.split('\x1e').map((entry) => entry.trim()).filter(Boolean).map((entry) => {
       const [sha = '', subject = '', ...body] = entry.split('\x1f');
@@ -81,7 +81,7 @@ export class Repository {
     });
   }
 
-  changes(from: string, to: string): Change[] {
+  changes({ from, to }: { from: string; to: string }): Change[] {
     const range = ['-M', '--no-ext-diff', '--no-textconv', '--no-color', '--submodule=short', from, to];
     const status = this.#git('diff', '--name-status', '-z', ...range).split('\0');
     const patches = this.#git('diff', '--unified=0', ...range).split(/(?<=^|\n)diff --git /).slice(1);
@@ -94,7 +94,7 @@ export class Repository {
   }
 
   /** The number of lines a file has in a commit. */
-  lineCount(commit: string, path: string): number {
+  lineCount({ commit, path }: { commit: string; path: string }): number {
     return linesOf(this.#try('show', `${commit}:${path}`)).length;
   }
 

@@ -12,7 +12,7 @@ beforeEach(() => {
 });
 
 function createOpener(): Opener {
-  return new Opener(new Repository(topicBranch.work));
+  return new Opener({ repository: new Repository(topicBranch.work) });
 }
 
 test('the branch gives the title', () => {
@@ -22,10 +22,10 @@ test('the branch gives the title', () => {
 });
 
 test('only a pushed branch is opened', async () => {
-  await assert.rejects(createOpener().open(client), SpreenPrError);
+  await assert.rejects(createOpener().open({ client }), SpreenPrError);
   assert.deepEqual(client.calls, []);
   topicBranch.git('push', '--quiet', 'origin', BRANCH);
-  const [pull, ignored] = await createOpener().open(client, { assignees: ['octocat', 'a-bot'] });
+  const [pull, ignored] = await createOpener().open({ client, assignees: ['octocat', 'a-bot'] });
 
   assert.deepEqual([pull.number, ignored], [7, ['a-bot']]);
 });

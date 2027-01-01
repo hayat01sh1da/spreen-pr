@@ -8,11 +8,12 @@ const topicBranch = new TopicBranch();
 
 function describe(): string {
   const repository = new Repository(topicBranch.work);
-  const start = repository.mergeBase('master', 'HEAD');
+  const start = repository.mergeBase({ base: 'master', head: 'HEAD' });
   return new Description({
     title: 'Improve Login', head: BRANCH, base: 'master', slug: 'me/tool',
-    commits: repository.commits(start, 'HEAD'), changes: repository.changes(start, 'HEAD'), sizes: () => [1, 1],
-  }).render(Template.load(repository));
+    commits: repository.commits({ from: start, to: 'HEAD' }),
+    changes: repository.changes({ from: start, to: 'HEAD' }), sizes: () => [1, 1],
+  }).render(Template.load({ repository }));
 }
 
 test('the commits say why and the diff says what', () => {

@@ -3,7 +3,9 @@ import { first } from './text.ts';
 const CELL_LIMIT = 120;
 
 /** Markdown fragments the description is made of. */
-export function table(headings: readonly string[], rows: readonly (readonly string[])[]): string {
+export function table({ headings, rows }: {
+  headings: readonly string[]; rows: readonly (readonly string[])[];
+}): string {
   const line = (cells: readonly string[]): string => `|${cells.join(' |')} |\n`;
   return `${line(headings)}|${':-|'.repeat(headings.length)}\n${rows.map(line).join('')}`;
 }
@@ -14,7 +16,7 @@ export function table(headings: readonly string[], rows: readonly (readonly stri
  */
 export function code(content: string): string {
   const all = content.trim();
-  const shown = first(all, CELL_LIMIT);
+  const shown = first({ text: all, count: CELL_LIMIT });
   const text = shown === all ? all : `${shown}…`;
   if (text.includes('|')) return `<code>${text.replace(/[^\w \t]/gu, (char) => `&#${char.codePointAt(0)};`)}</code>`;
 
@@ -43,6 +45,6 @@ export function prose(paragraph: string): string {
     .map((sentence) => `${sentence}  \n`).join('');
 }
 
-export function plural(count: number, noun: string): string {
+export function plural({ count, noun }: { count: number; noun: string }): string {
   return `${count} ${noun}${count === 1 ? '' : 's'}`;
 }

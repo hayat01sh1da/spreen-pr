@@ -11,6 +11,8 @@ import { Opener } from './opener.ts';
 import type { OpenerOptions, PullRequest } from './opener.ts';
 
 export interface CLIOptions extends Streams {
+  /** The arguments after the name of the command. */
+  argv: readonly string[];
   client: API;
 }
 
@@ -20,7 +22,7 @@ export class CLI {
   readonly #client: API;
   readonly #streams: Streams;
   readonly #parser: OptionParser;
-  readonly #options: OpenerOptions = {};
+  readonly #options: Omit<OpenerOptions, 'repository'> = {};
   readonly #assignees: string[] = [];
   #draft = false;
   #update = false;
@@ -29,12 +31,12 @@ export class CLI {
   #action = (): Promise<void> | void => this.#openPullRequest();
 
   /** Returns the exit status. */
-  static start(argv: readonly string[] = process.argv.slice(2), options: Partial<CLIOptions> = {}): Promise<number> {
-    return new CLI(argv, options).run();
+  static start(options: Partial<CLIOptions> = {}): Promise<number> {
+    return new CLI(options).run();
   }
 
-  constructor(argv: readonly string[], options: Partial<CLIOptions> = {}) {
-    this.#argv = argv;
+  constructor(options: Partial<CLIOptions> = {}) {
+    this.#argv = options.argv ?? process.argv.slice(2);
     this.#client = options.client ?? new Client();
     this.#streams = { stdout: options.stdout ?? process.stdout, stderr: options.stderr ?? process.stderr };
     this.#parser = this.#createParser();
@@ -57,7 +59,7 @@ export class CLI {
   }
 
   async #openPullRequest(): Promise<void> {
-    const opener = new Opener(new Repository(), this.#options);
+    const opener = new Opener({ repository: new Repository(), ...this.#options });
     if (!opener.isChanged) {
       this.#print(`\`${opener.head}\` has no changes against \`${opener.base}\`.`);
       writeOutputs({ created: false });
@@ -73,14 +75,14 @@ export class CLI {
   }
 
   async #create(opener: Opener): Promise<void> {
-    const [pull, ignored] = await opener.open(this.#client, { assignees: this.#assignees, draft: this.#draft });
+    const [pull, ignored] = await opener.open({ client: this.#client, assignees: this.#assignees, draft: this.#draft });
     this.#print(`Opened ${pull.html_url}`);
     if (ignored.length > 0) this.#streams.stderr.write(`Could not assign ${ignored.join(', ')}\n`);
     writeOutputs({ created: true, number: pull.number, url: pull.html_url, title: opener.title });
   }
 
   async #keep(opener: Opener, pull: PullRequest): Promise<void> {
-    if (this.#update) await opener.update(this.#client, pull);
+    if (this.#update) await opener.update({ client: this.#client, pull });
     this.#print(`${this.#update ? 'Updated the description of' : 'Already open:'} ${pull.html_url}`);
     writeOutputs({ created: false, number: pull.number, url: pull.html_url, title: pull.title });
   }
@@ -92,24 +94,60 @@ export class CLI {
   #createParser(): OptionParser {
     const parser = new OptionParser('Usage: pr-open [options]');
     return parser
-      .on('--base BRANCH', 'Branch to merge into (default: the default branch)', (value) => {
-        this.#options.base = value;
+      .on({
+        flag: '--base BRANCH',
+        description: 'Branch to merge into (default: the default branch)',
+        handler: (value) => { this.#options.base = value; },
       })
-      .on('--head BRANCH', 'Topic branch (default: the current branch)', (value) => { this.#options.head = value; })
-      .on('--title TITLE', 'Title (default: derived from the branch name)', (value) => { this.#options.title = value; })
-      .on('--template PATH', 'Template (default: .github/PULL_REQUEST_TEMPLATE.md)', (value) => {
-        this.#options.template = value;
+      .on({
+        flag: '--head BRANCH',
+        description: 'Topic branch (default: the current branch)',
+        handler: (value) => { this.#options.head = value; },
       })
-      .on('--assignee LOGIN', 'User to assign, repeatable (default: the author)', (value) => {
-        this.#assignees.push(value);
+      .on({
+        flag: '--title TITLE',
+        description: 'Title (default: derived from the branch name)',
+        handler: (value) => { this.#options.title = value; },
       })
-      .on('--draft', 'Open the pull request as a draft', () => { this.#draft = true; })
-      .on('--update', 'Rewrite the description when the pull request is already open', () => { this.#update = true; })
-      .on('--body PATH', 'Also write the description to PATH', (value) => { this.#output = value; })
-      .on('--dry-run', 'Print the title and the description without opening anything', () => { this.#dryRun = true; })
-      .on('--version', 'Print the version', () => { this.#action = () => { this.#print(VERSION); }; })
-      .on('-h, --help', 'Print this help', () => {
-        this.#action = () => { this.#streams.stdout.write(parser.toString()); };
+      .on({
+        flag: '--template PATH',
+        description: 'Template (default: .github/PULL_REQUEST_TEMPLATE.md)',
+        handler: (value) => { this.#options.template = value; },
+      })
+      .on({
+        flag: '--assignee LOGIN',
+        description: 'User to assign, repeatable (default: the author)',
+        handler: (value) => { this.#assignees.push(value); },
+      })
+      .on({
+        flag: '--draft',
+        description: 'Open the pull request as a draft',
+        handler: () => { this.#draft = true; },
+      })
+      .on({
+        flag: '--update',
+        description: 'Rewrite the description when the pull request is already open',
+        handler: () => { this.#update = true; },
+      })
+      .on({
+        flag: '--body PATH',
+        description: 'Also write the description to PATH',
+        handler: (value) => { this.#output = value; },
+      })
+      .on({
+        flag: '--dry-run',
+        description: 'Print the title and the description without opening anything',
+        handler: () => { this.#dryRun = true; },
+      })
+      .on({
+        flag: '--version',
+        description: 'Print the version',
+        handler: () => { this.#action = () => { this.#print(VERSION); }; },
+      })
+      .on({
+        flag: '-h, --help',
+        description: 'Print this help',
+        handler: () => { this.#action = () => { this.#streams.stdout.write(parser.toString()); }; },
       });
   }
 }

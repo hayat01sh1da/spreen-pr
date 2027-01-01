@@ -9,7 +9,9 @@ const SUBJECT_LIMIT = 3;
 export type Sizes = (change: Change) => [before: number, after: number];
 
 /** The cells of one row of the table of changes. */
-export function rowOf(change: Change, commits: readonly Commit[], sizes: Sizes): string[] {
+export function rowOf({ change, commits, sizes }: {
+  change: Change; commits: readonly Commit[]; sizes: Sizes;
+}): string[] {
   return [code(change.path), ...sides(change, sizes), details(change, commits)];
 }
 
@@ -19,7 +21,8 @@ function sides(change: Change, sizes: Sizes): string[] {
   if (change.isDeleted) return ['Existing file', 'Removed'];
 
   const paths = change.isRenamed ? [code(change.oldPath), code(change.path)] : ['', ''];
-  const contents = change.isBinary ? ['', ''] : quoted(change) ?? sizes(change).map((count) => plural(count, 'line'));
+  const contents = change.isBinary
+    ? ['', ''] : quoted(change) ?? sizes(change).map((count) => plural({ count, noun: 'line' }));
   return paths.map((path, index) => [path, contents[index]].filter(Boolean).join('<br />') || '-');
 }
 

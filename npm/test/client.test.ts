@@ -44,7 +44,7 @@ test('the answer is parsed', async () => {
 
 test('a refusal is explained', async () => {
   await serve(422, '{"message":"Validation Failed","errors":["one",{"message":"two"},{}]}', async (url) => {
-    await assert.rejects(new Client({ token: 'unused', url }).post('pulls', {}), {
+    await assert.rejects(new Client({ token: 'unused', url }).post({ path: 'pulls', payload: {} }), {
       message: 'GitHub answered 422: Validation Failed - one - two',
     });
   });
@@ -52,7 +52,7 @@ test('a refusal is explained', async () => {
 
 test('redirects are not followed', async () => {
   await serve(301, 'moved', async (url) => {
-    await assert.rejects(new Client({ token: 'unused', url }).patch('pulls/1', {}), {
+    await assert.rejects(new Client({ token: 'unused', url }).patch({ path: 'pulls/1', payload: {} }), {
       message: 'GitHub answered 301 without JSON',
     });
   });

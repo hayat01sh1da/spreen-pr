@@ -13,7 +13,7 @@ beforeEach(() => { client = new FakeClient(); });
 
 async function open(...argv: string[]): Promise<{ status: number; out: string; err: string }> {
   const [stdout, stderr] = [new StringOutput(), new StringOutput()];
-  const status = await PullRequestCLI.start(argv, { client, stdout, stderr });
+  const status = await PullRequestCLI.start({ argv, client, stdout, stderr });
   return { status, out: stdout.text, err: stderr.text };
 }
 

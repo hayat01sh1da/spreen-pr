@@ -35,7 +35,7 @@ export type Contents = Record<Section, string>;
 export class Template {
   readonly #text: string;
 
-  static load(repository: Repository, path?: string): Template {
+  static load({ repository, path }: { repository: Repository; path?: string | undefined }): Template {
     if (path === undefined) {
       return new Template(PATHS.map((name) => repository.read(name)).find((text) => text !== undefined) ?? DEFAULT);
     }
