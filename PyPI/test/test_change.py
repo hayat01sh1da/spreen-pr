@@ -2,7 +2,7 @@ from spreen_pr.pull_request.change import Change
 
 
 def change(patch: str, path: str = 'lib/a.rb') -> Change:
-    return Change('M', path, path, patch)
+    return Change(kind='M', path=path, old_path=path, patch=patch)
 
 
 def test_the_file_headers_are_not_changed_lines() -> None:

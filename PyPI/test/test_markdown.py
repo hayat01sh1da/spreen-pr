@@ -2,7 +2,7 @@ from spreen_pr import markdown
 
 
 def test_a_table_has_one_line_per_row() -> None:
-    assert markdown.table(['A', 'B'], [['1', '2']]) == \
+    assert markdown.table(headings=['A', 'B'], rows=[['1', '2']]) == \
         '|A |B |\n|:-|:-|\n|1 |2 |\n'
 
 
@@ -27,5 +27,5 @@ def test_long_runs_of_spaces_are_quick() -> None:
 
 
 def test_plural() -> None:
-    assert [markdown.plural(count, 'line') for count in (1, 2)] == \
+    assert [markdown.plural(count=count, noun='line') for count in (1, 2)] == \
         ['1 line', '2 lines']

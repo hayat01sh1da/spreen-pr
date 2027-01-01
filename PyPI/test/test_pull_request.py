@@ -18,7 +18,7 @@ def test_the_description_follows_the_diff_and_the_commits(
     work.commit({'lib/login.rb': 'def fresh?\nend\n\ndef more\nend\n',
                  'test/login_test.rb': '1\n2\n3\n'}, 'Add more')
 
-    assert main(['--dry-run'], FakeClient()) == 0
+    assert main(argv=['--dry-run'], client=FakeClient()) == 0
     out = capsys.readouterr().out
     assert 'Title: [service] Improve Login\n' in out
     assert (f'**Improve Login**: 2 commits from `{BRANCH}` into `master`.  \n'
@@ -38,7 +38,7 @@ def test_the_references_link_the_issue_and_the_remaining_files(
         work: Work, capsys: pytest.CaptureFixture[str]) -> None:
     os.remove('gone.txt')
     work.commit({'my file.txt': '1\n'}, 'Add')
-    main(['--dry-run'], FakeClient())
+    main(argv=['--dry-run'], client=FakeClient())
 
     out = capsys.readouterr().out
     assert '- [Issue #12](https://github.com/me/tool/issues/12)' in out
@@ -51,7 +51,7 @@ def test_the_references_link_the_issue_and_the_remaining_files(
 def test_pipes_and_backslashes_do_not_break_the_table(
         work: Work, capsys: pytest.CaptureFixture[str]) -> None:
     work.commit({'version.txt': 'a\\|b\n'}, 'Allow a\\|b and `c|d`')
-    main(['--dry-run'], FakeClient())
+    main(argv=['--dry-run'], client=FakeClient())
 
     out = capsys.readouterr().out
     assert ('|`version.txt` |`1.0` |<code>a&#92;&#124;b</code> '
@@ -63,7 +63,7 @@ def test_a_rename_shows_both_paths(
         work: Work, capsys: pytest.CaptureFixture[str]) -> None:
     work.git('mv', 'gone.txt', 'moved.txt')
     work.commit({}, 'Move')
-    main(['--dry-run'], FakeClient())
+    main(argv=['--dry-run'], client=FakeClient())
 
     assert ('|`moved.txt` |`gone.txt`<br />1 line |`moved.txt`<br />1 line '
             '|+0 / -0 lines |') in capsys.readouterr().out
@@ -73,7 +73,7 @@ def test_private_names_are_left_out(
         work: Work, capsys: pytest.CaptureFixture[str]) -> None:
     work.commit({'app.py': 'class Client:\n    def _hidden(self):\n'
                            '        pass\n'}, 'Add')
-    main(['--dry-run'], FakeClient())
+    main(argv=['--dry-run'], client=FakeClient())
 
     assert '|Adds `Client`<br />+3 / -0 lines |' in capsys.readouterr().out
 
@@ -83,7 +83,7 @@ def test_only_known_sections_of_the_template_are_filled(
     work.commit({'.github/PULL_REQUEST_TEMPLATE.md':
                  'Hello\n\n## Summary\n\n<!-- example\n## Not a heading\n-->'
                  '\n\n## Checklist\n\n- [ ] Tested\n'}, 'Add')
-    main(['--dry-run'], FakeClient())
+    main(argv=['--dry-run'], client=FakeClient())
 
     out = capsys.readouterr().out
     assert 'Hello\n\n## Summary\n\n- Add\n' in out
@@ -101,7 +101,7 @@ def test_opening_assigns_the_author(
     monkeypatch.setenv('GITHUB_OUTPUT', str(output))
     client = FakeClient()
 
-    assert main([], client) == 0
+    assert main(argv=[], client=client) == 0
     assert capsys.readouterr().out == \
         'Opened https://github.com/me/tool/pull/7\n'
     payload = client.calls[1][2]
@@ -119,8 +119,8 @@ def test_an_ignored_assignee_is_reported(
     work.commit({'a': '1\n'}, 'Add')
     work.push()
 
-    assert main(['--assignee', 'octocat', '--assignee', 'a-bot'],
-                FakeClient()) == 0
+    assert main(argv=['--assignee', 'octocat', '--assignee', 'a-bot'],
+                client=FakeClient()) == 0
     assert capsys.readouterr().err == 'Could not assign a-bot\n'
 
 
@@ -129,7 +129,7 @@ def test_an_unpushed_branch_is_not_opened(
     work.commit({'a': '1\n'}, 'Add')
     client = FakeClient()
 
-    assert main([], client) == 1
+    assert main(argv=[], client=client) == 1
     assert f'git push -u origin {BRANCH}' in capsys.readouterr().err
     assert [call[0] for call in client.calls] == ['GET']
 
@@ -140,10 +140,10 @@ def test_an_open_pull_request_is_only_changed_on_request(
     work.push()
     client = FakeClient([{'number': 3, 'html_url': 'URL', 'title': 'T'}])
 
-    main([], client)
+    main(argv=[], client=client)
     assert capsys.readouterr().out == 'Already open: URL\n'
     assert [call[0] for call in client.calls] == ['GET']
-    main(['--update'], client)
+    main(argv=['--update'], client=client)
     assert capsys.readouterr().out == 'Updated the description of URL\n'
     assert list(client.calls[-1][2]) == ['body']
 
@@ -152,7 +152,7 @@ def test_a_branch_without_changes_opens_nothing(
         work: Work, capsys: pytest.CaptureFixture[str]) -> None:
     client = FakeClient()
 
-    assert main([], client) == 0
+    assert main(argv=[], client=client) == 0
     assert 'has no changes against `master`' in capsys.readouterr().out
     assert client.calls == []
 
@@ -161,7 +161,7 @@ def test_the_base_branch_is_rejected(
         work: Work, capsys: pytest.CaptureFixture[str]) -> None:
     work.git('switch', '--quiet', 'master')
 
-    assert main([], FakeClient()) == 1
+    assert main(argv=[], client=FakeClient()) == 1
     assert '`master` is the base branch' in capsys.readouterr().err
 
 
@@ -170,7 +170,8 @@ def test_a_branch_name_without_a_title_needs_one(
     work.git('switch', '--quiet', '--create', 'quick')
     work.commit({'a': '1\n'}, 'Add')
 
-    assert main(['--dry-run'], FakeClient()) == 1
+    assert main(argv=['--dry-run'], client=FakeClient()) == 1
     assert 'does not match the expected' in capsys.readouterr().err
-    assert main(['--dry-run', '--title', 'Quick Fix'], FakeClient()) == 0
+    assert main(
+        argv=['--dry-run', '--title', 'Quick Fix'], client=FakeClient()) == 0
     assert 'Title: Quick Fix\n' in capsys.readouterr().out

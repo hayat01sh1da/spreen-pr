@@ -16,7 +16,7 @@ _BINARY = re.compile(r'^(?:Binary files |GIT binary patch)', re.MULTILINE)
 class Change:
     """One file of the diff."""
 
-    def __init__(self, kind: str, path: str, old_path: str,
+    def __init__(self, *, kind: str, path: str, old_path: str,
                  patch: str) -> None:
         self.kind = kind
         self.path = path

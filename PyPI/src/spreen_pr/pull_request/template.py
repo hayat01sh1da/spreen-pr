@@ -37,7 +37,7 @@ class Template:
         self._text = text
 
     @classmethod
-    def load(cls, repository: 'Repository',
+    def load(cls, *, repository: 'Repository',
              path: str | None = None) -> 'Template':
         if path is not None:
             text = repository.read(path)

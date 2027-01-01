@@ -15,7 +15,7 @@ Sizes = Callable[[Change], tuple[int, int]]
 class Row:
     """One row of the table of changes."""
 
-    def __init__(self, change: Change, commits: list['Commit'],
+    def __init__(self, *, change: Change, commits: list['Commit'],
                  sizes: Sizes) -> None:
         self._change = change
         self._commits = commits
@@ -54,7 +54,7 @@ class Row:
                 for lines in pair]
 
     def _measured(self) -> list[str]:
-        return [markdown.plural(count, 'line')
+        return [markdown.plural(count=count, noun='line')
                 for count in self._sizes(self._change)]
 
     def _details(self) -> str:

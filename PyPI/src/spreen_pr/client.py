@@ -17,7 +17,7 @@ class _NoRedirects(urllib.request.HTTPRedirectHandler):
 
 
 class Client:
-    def __init__(self, token: str | None = None, url: str | None = None,
+    def __init__(self, *, token: str | None = None, url: str | None = None,
                  timeout: int = 30) -> None:
         self._token = token or os.environ.get('GH_TOKEN') \
             or os.environ.get('GITHUB_TOKEN') or ''
@@ -28,10 +28,10 @@ class Client:
     def get(self, path: str) -> Any:
         return self._call('GET', path)
 
-    def post(self, path: str, payload: dict[str, Any]) -> Any:
+    def post(self, *, path: str, payload: dict[str, Any]) -> Any:
         return self._call('POST', path, payload)
 
-    def patch(self, path: str, payload: dict[str, Any]) -> Any:
+    def patch(self, *, path: str, payload: dict[str, Any]) -> Any:
         return self._call('PATCH', path, payload)
 
     def _call(self, verb: str, path: str,

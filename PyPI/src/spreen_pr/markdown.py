@@ -5,7 +5,7 @@ import re
 CELL_LIMIT = 120
 
 
-def table(headings: list[str], rows: list[list[str]]) -> str:
+def table(*, headings: list[str], rows: list[list[str]]) -> str:
     lines = [f'|{" |".join(cells)} |\n' for cells in [headings, *rows]]
     lines.insert(1, f'|{":-|" * len(headings)}\n')
     return ''.join(lines)
@@ -51,5 +51,5 @@ def prose(paragraph: str) -> str:
                    for sentence in sentences if sentence)
 
 
-def plural(count: int, noun: str) -> str:
+def plural(*, count: int, noun: str) -> str:
     return f'{count} {noun}{"" if count == 1 else "s"}'

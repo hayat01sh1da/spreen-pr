@@ -3,8 +3,8 @@ from spreen_pr.pull_request.row import Row
 
 
 def cells(kind: str, patch: str, old_path: str = 'a.txt') -> list[str]:
-    change = Change(kind, 'a.txt', old_path, patch)
-    return Row(change, [], lambda _: (3, 4)).cells()
+    change = Change(kind=kind, path='a.txt', old_path=old_path, patch=patch)
+    return Row(change=change, commits=[], sizes=lambda _: (3, 4)).cells()
 
 
 def test_new_and_removed_files() -> None:
