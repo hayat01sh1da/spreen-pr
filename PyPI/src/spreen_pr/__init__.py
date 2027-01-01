@@ -6,7 +6,7 @@ description written from the diff."""
 
 from .application import Application
 
-__version__ = '1.0.0'
+__version__ = '2.0.0'
 
 __all__ = [
     'Application',
