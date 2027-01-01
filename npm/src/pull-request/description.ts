@@ -53,13 +53,13 @@ export class Description {
     const body = template.fill({
       overview: this.#overview(), changes: this.#table(), summary: this.#summary(), references: this.#references(),
     });
-    const shown = first(body, BODY_LIMIT);
+    const shown = first({ text: body, count: BODY_LIMIT });
     return shown === body ? body : `${shown}\n\n…\n`;
   }
 
   #overview(): string {
     const topic = plain(this.#title.replace(/^(?:\[[^\]]*\])+\s*/, ''));
-    const count = plural(this.#commits.length, 'commit');
+    const count = plural({ count: this.#commits.length, noun: 'commit' });
     const lead = `**${topic}**: ${count} from \`${this.#head}\` into \`${this.#base}\`.  \n`;
     return `${lead}\n${this.#reasons() || NO_REASON}`;
   }
@@ -73,10 +73,11 @@ export class Description {
   }
 
   #table(): string {
-    const rows = this.#changes.slice(0, ROW_LIMIT).map((change) => rowOf(change, this.#commits, this.#sizes));
+    const rows = this.#changes.slice(0, ROW_LIMIT)
+      .map((change) => rowOf({ change, commits: this.#commits, sizes: this.#sizes }));
     const rest = this.#changes.slice(ROW_LIMIT);
-    if (rest.length > 0) rows.push([plural(rest.length, 'more file'), '-', '-', totals(rest)]);
-    return table(['Files', 'Before', 'After', 'Changes & Differences'], rows);
+    if (rest.length > 0) rows.push([plural({ count: rest.length, noun: 'more file' }), '-', '-', totals(rest)]);
+    return table({ headings: ['Files', 'Before', 'After', 'Changes & Differences'], rows });
   }
 
   #summary(): string {
@@ -84,9 +85,9 @@ export class Description {
     const tests = this.#changes.filter(({ isTest }) => isTest).length;
     return [
       ...this.#commits.slice(0, COMMIT_LIMIT).map(({ subject }) => plain(subject)),
-      ...(more > 0 ? [plural(more, 'more commit')] : []),
-      `${plural(this.#changes.length, 'file')} changed (${this.#kinds()}), ${totals(this.#changes)}`,
-      tests === 0 ? 'No test files are changed' : `${plural(tests, 'test file')} changed`,
+      ...(more > 0 ? [plural({ count: more, noun: 'more commit' })] : []),
+      `${plural({ count: this.#changes.length, noun: 'file' })} changed (${this.#kinds()}), ${totals(this.#changes)}`,
+      tests === 0 ? 'No test files are changed' : `${plural({ count: tests, noun: 'test file' })} changed`,
     ].map((line) => `- ${line}\n`).join('');
   }
 

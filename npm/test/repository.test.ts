@@ -16,16 +16,17 @@ test('commits and changes since the base', () => {
   topicBranch.git('mv', 'gone.txt', 'moved.txt');
   topicBranch.commit({}, 'Move');
   const repository = new Repository(topicBranch.work);
-  const start = repository.mergeBase('master', 'HEAD');
+  const start = repository.mergeBase({ base: 'master', head: 'HEAD' });
 
-  assert.deepEqual(repository.commits(start, 'HEAD'), [
+  assert.deepEqual(repository.commits({ from: start, to: 'HEAD' }), [
     { subject: 'Bump', body: 'Because', files: ['version.txt'] },
     { subject: 'Move', body: '', files: ['gone.txt', 'moved.txt'] },
   ]);
-  assert.deepEqual(repository.changes(start, 'HEAD').map(({ kind, oldPath, path }) => [kind, oldPath, path]), [
+  const changes = repository.changes({ from: start, to: 'HEAD' });
+  assert.deepEqual(changes.map(({ kind, oldPath, path }) => [kind, oldPath, path]), [
     ['R', 'gone.txt', 'moved.txt'], ['M', 'version.txt', 'version.txt'],
   ]);
-  assert.equal(repository.lineCount('HEAD', 'version.txt'), 1);
+  assert.equal(repository.lineCount({ commit: 'HEAD', path: 'version.txt' }), 1);
 });
 
 test('only a pushed branch is on the remote', () => {
@@ -40,5 +41,5 @@ test('only a pushed branch is on the remote', () => {
 test('an unknown base is an error', () => {
   const repository = new Repository(topicBranch.work);
 
-  assert.throws(() => repository.mergeBase('nowhere', 'HEAD'), /No common history with `nowhere`/);
+  assert.throws(() => repository.mergeBase({ base: 'nowhere', head: 'HEAD' }), /No common history with `nowhere`/);
 });

@@ -4,7 +4,7 @@ import { Change } from '../src/index.ts';
 import { rowOf } from '../src/pull-request/row.ts';
 
 function cells(kind: string, patch: string, oldPath = 'a.txt'): string[] {
-  return rowOf(new Change({ kind, path: 'a.txt', oldPath, patch }), [], () => [3, 4]);
+  return rowOf({ change: new Change({ kind, path: 'a.txt', oldPath, patch }), commits: [], sizes: () => [3, 4] });
 }
 
 test('new and removed files', () => {

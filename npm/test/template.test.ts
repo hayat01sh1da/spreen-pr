@@ -16,14 +16,14 @@ test('known sections are filled and the rest is kept', () => {
 test('the template of the repository comes first', () => {
   const repository = new Repository(topicBranch.work);
 
-  assert.ok(Template.load(repository).fill(CONTENTS).includes('## 1. Overview\n\nO\n'));
+  assert.ok(Template.load({ repository }).fill(CONTENTS).includes('## 1. Overview\n\nO\n'));
   topicBranch.commit({ '.github/PULL_REQUEST_TEMPLATE.md': '## Links\n' }, 'Add');
 
-  assert.equal(Template.load(repository).fill(CONTENTS), '## Links\n\nR\n');
+  assert.equal(Template.load({ repository }).fill(CONTENTS), '## Links\n\nR\n');
 });
 
 test('a missing template is an error', () => {
-  assert.throws(() => Template.load(new Repository(topicBranch.work), 'nowhere.md'), {
+  assert.throws(() => Template.load({ repository: new Repository(topicBranch.work), path: 'nowhere.md' }), {
     message: 'Template `nowhere.md` does not exist',
   });
 });

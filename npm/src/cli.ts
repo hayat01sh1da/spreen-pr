@@ -19,11 +19,13 @@ export class CLI {
   #action: (branchName?: string) => string = (branchName) => this.#title(branchName);
 
   /** Returns the exit status. */
-  static start(argv: readonly string[] = process.argv.slice(2), streams: Streams = process): number {
-    return new CLI(argv, streams).run();
+  static start({ argv = process.argv.slice(2), streams = process }: {
+    argv?: readonly string[]; streams?: Streams;
+  } = {}): number {
+    return new CLI({ argv, streams }).run();
   }
 
-  constructor(argv: readonly string[], streams: Streams = process) {
+  constructor({ argv, streams = process }: { argv: readonly string[]; streams?: Streams }) {
     this.#argv = argv;
     this.#streams = streams;
     this.#parser = this.#createParser();
@@ -54,11 +56,22 @@ export class CLI {
   #createParser(): OptionParser {
     const parser = new OptionParser('Usage: pr-title [BRANCH_NAME] [options]');
     return parser
-      .on('--format FORMAT', `Output format (${FORMATS.join(' or ')}, default: text)`, (value) => {
-        this.#format = value;
-      }, FORMATS)
-      .on('--version', 'Print the version', () => { this.#action = () => `${VERSION}\n`; })
-      .on('-h, --help', 'Print this help', () => { this.#action = () => parser.toString(); });
+      .on({
+        flag: '--format FORMAT',
+        description: `Output format (${FORMATS.join(' or ')}, default: text)`,
+        values: FORMATS,
+        handler: (value) => { this.#format = value; },
+      })
+      .on({
+        flag: '--version',
+        description: 'Print the version',
+        handler: () => { this.#action = () => `${VERSION}\n`; },
+      })
+      .on({
+        flag: '-h, --help',
+        description: 'Print this help',
+        handler: () => { this.#action = () => parser.toString(); },
+      });
   }
 }
 

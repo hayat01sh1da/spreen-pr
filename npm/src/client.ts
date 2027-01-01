@@ -3,8 +3,8 @@ import { SpreenPrError } from './error.ts';
 /** The part of the GitHub API a pull request needs. */
 export interface API {
   get(path: string): Promise<unknown>;
-  post(path: string, payload: object): Promise<unknown>;
-  patch(path: string, payload: object): Promise<unknown>;
+  post(args: { path: string; payload: object }): Promise<unknown>;
+  patch(args: { path: string; payload: object }): Promise<unknown>;
 }
 
 export interface ClientOptions {
@@ -42,11 +42,11 @@ export class Client implements API {
     return this.#call('GET', path);
   }
 
-  post(path: string, payload: object): Promise<unknown> {
+  post({ path, payload }: { path: string; payload: object }): Promise<unknown> {
     return this.#call('POST', path, payload);
   }
 
-  patch(path: string, payload: object): Promise<unknown> {
+  patch({ path, payload }: { path: string; payload: object }): Promise<unknown> {
     return this.#call('PATCH', path, payload);
   }
 

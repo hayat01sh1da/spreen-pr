@@ -33,7 +33,7 @@ export class FakeClient implements API {
     return Promise.resolve(this.#openPulls);
   }
 
-  post(path: string, payload: Record<string, unknown>): Promise<unknown> {
+  post({ path, payload }: { path: string; payload: Record<string, unknown> }): Promise<unknown> {
     this.calls.push(['post', path, payload]);
     if (path.endsWith('/assignees')) {
       const wanted = payload.assignees as string[];
@@ -46,7 +46,7 @@ export class FakeClient implements API {
     });
   }
 
-  patch(path: string, payload: Record<string, unknown>): Promise<unknown> {
+  patch({ path, payload }: { path: string; payload: Record<string, unknown> }): Promise<unknown> {
     this.calls.push(['patch', path, payload]);
     return Promise.resolve({});
   }

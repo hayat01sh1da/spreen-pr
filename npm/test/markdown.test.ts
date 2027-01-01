@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { code, plain, plural, prose, table } from '../src/markdown.ts';
 
 test('a table has one line per row', () => {
-  assert.equal(table(['A', 'B'], [['1', '2']]), '|A |B |\n|:-|:-|\n|1 |2 |\n');
+  assert.equal(table({ headings: ['A', 'B'], rows: [['1', '2']] }), '|A |B |\n|:-|:-|\n|1 |2 |\n');
 });
 
 test('code survives backticks and pipes', () => {
@@ -30,5 +30,5 @@ test('long runs of spaces are quick', { timeout: 5_000 }, () => {
 });
 
 test('plurals', () => {
-  assert.deepEqual([1, 2].map((count) => plural(count, 'line')), ['1 line', '2 lines']);
+  assert.deepEqual([1, 2].map((count) => plural({ count, noun: 'line' })), ['1 line', '2 lines']);
 });

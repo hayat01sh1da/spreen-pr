@@ -5,7 +5,7 @@ import { StringOutput, TopicBranch } from './helper.ts';
 
 function start(...argv: string[]): { status: number; out: string; err: string } {
   const [stdout, stderr] = [new StringOutput(), new StringOutput()];
-  return { status: CLI.start(argv, { stdout, stderr }), out: stdout.text, err: stderr.text };
+  return { status: CLI.start({ argv, streams: { stdout, stderr } }), out: stdout.text, err: stderr.text };
 }
 
 new TopicBranch();
